@@ -26,6 +26,7 @@ import jakarta.faces.component.UISelectItems;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.model.SelectItem;
 import org.apache.myfaces.tobago.component.Attributes;
+import org.apache.myfaces.tobago.component.Facets;
 import org.apache.myfaces.tobago.component.Visual;
 import org.apache.myfaces.tobago.context.Markup;
 import org.apache.myfaces.tobago.util.ComponentUtils;
@@ -155,8 +156,14 @@ public class SelectItemUtils {
             image = tobagoSelectItem.getItemImage();
             markup = tobagoSelectItem.getMarkup();
           }
-          item = new org.apache.myfaces.tobago.model.SelectItem(itemValue, label, description, disabled,
-              escape, noSelectionOption, icon, image, markup);
+          final UIComponent labelFacet = ComponentUtils.getFacet(uiSelectItem, Facets.label);
+          if (labelFacet != null) {
+            item = new org.apache.myfaces.tobago.model.SelectItem(itemValue, label, description, disabled, escape,
+                noSelectionOption, icon, image, markup, labelFacet, null, null);
+          } else {
+            item = new org.apache.myfaces.tobago.model.SelectItem(itemValue, label, description, disabled,
+                escape, noSelectionOption, icon, image, markup);
+          }
         } else if (!(item instanceof SelectItem)) {
           final ValueExpression expression = uiSelectItem.getValueExpression("value");
           throw new IllegalArgumentException("ValueExpression '"
@@ -266,8 +273,14 @@ public class SelectItemUtils {
 //        Boolean itemLabelEscaped = getBooleanAttribute(currentUISelectItems, ITEM_LABEL_ESCAPED_PROP, true);
 // TBD ?
 //        Object noSelectionValue = attributeMap.get(NO_SELECTION_VALUE_PROP);
-          item = new org.apache.myfaces.tobago.model.SelectItem(
-              itemValue, itemLabel, (String) itemDescription, itemDisabled, itemIcon, itemImage, markup);
+          final UIComponent labelFacet = ComponentUtils.getFacet(currentUISelectItems, Facets.label);
+          if (labelFacet != null) {
+            item = new org.apache.myfaces.tobago.model.SelectItem(itemValue, itemLabel, (String) itemDescription,
+                itemDisabled, true, false, itemIcon, itemImage, markup, labelFacet, var, item);
+          } else {
+            item = new org.apache.myfaces.tobago.model.SelectItem(
+                itemValue, itemLabel, (String) itemDescription, itemDisabled, itemIcon, itemImage, markup);
+          }
 
           // remove the value with the key from var from the request map, if previously written
           if (wroteRequestMapVarValue) {

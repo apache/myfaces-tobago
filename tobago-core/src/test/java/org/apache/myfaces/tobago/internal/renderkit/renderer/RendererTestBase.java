@@ -120,6 +120,14 @@ public abstract class RendererTestBase extends AbstractTobagoTestBase {
     return list;
   }
 
+  protected List<SelectItemDummy> getSelectItemSample(final int count) {
+    final List<SelectItemDummy> selectItemDummys = new ArrayList<SelectItemDummy>();
+    for (int i = 0; i < count; i++) {
+      selectItemDummys.add(new SelectItemDummy("value" + i, "Label " + i, i % 3 == 2));
+    }
+    return selectItemDummys;
+  }
+
   public static class Item {
 
     private String name;
@@ -137,4 +145,27 @@ public abstract class RendererTestBase extends AbstractTobagoTestBase {
     }
   }
 
+  public static class SelectItemDummy {
+    private final String value;
+    private final String label;
+    private final boolean disabled;
+
+    public SelectItemDummy(String value, String label, boolean disabled) {
+      this.value = value;
+      this.label = label;
+      this.disabled = disabled;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    public String getLabel() {
+      return label;
+    }
+
+    public boolean isDisabled() {
+      return disabled;
+    }
+  }
 }

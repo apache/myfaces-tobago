@@ -126,14 +126,7 @@ public class SelectManyCheckboxRenderer<T extends AbstractUISelectManyCheckbox> 
           HtmlRendererUtils.encodeImage(writer, image);
         }
 
-        final String label = item.getLabel();
-        if (label != null) {
-          if (item.isEscape()) {
-            writer.writeText(label);
-          } else {
-            writer.write(label);
-          }
-        }
+        encodeSelectItemLabel(facesContext, writer, item);
         writer.endElement(HtmlElements.LABEL);
         writer.endElement(HtmlElements.DIV);
       }

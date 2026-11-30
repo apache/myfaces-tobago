@@ -75,6 +75,29 @@
     </tc:selectManyCheckbox>
   </tc:section>
 
+  <tc:section label="Label facet">
+    <tc:selectManyCheckbox>
+      <tc:selectItem itemValue="solis">
+        <f:facet name="label">
+          <div>Sun</div>
+          <small class="text-body-secondary">Diameter: 1.392.684 km</small>
+        </f:facet>
+      </tc:selectItem>
+      <tc:selectItem itemValue="luna">
+        <f:facet name="label">
+          <div>Moon</div>
+          <small class="text-body-secondary">Diameter: 3.475 km</small>
+        </f:facet>
+      </tc:selectItem>
+      <tc:selectItem itemValue="siriusA">
+        <f:facet name="label">
+          <div>Sirius A</div>
+          <small class="text-body-secondary">Diameter: 2.382.882 km</small>
+        </f:facet>
+      </tc:selectItem>
+    </tc:selectManyCheckbox>
+  </tc:section>
+
   <tc:section label="Simple Usage">
     <p>Select an animal. The selection is shown in the output field, after pressing 'Submit'.</p>
     <p><code

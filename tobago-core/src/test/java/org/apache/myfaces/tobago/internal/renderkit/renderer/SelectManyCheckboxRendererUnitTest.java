@@ -20,9 +20,14 @@
 package org.apache.myfaces.tobago.internal.renderkit.renderer;
 
 import jakarta.faces.application.FacesMessage;
+import org.apache.myfaces.test.el.MockValueExpression;
+import org.apache.myfaces.tobago.component.Facets;
+import org.apache.myfaces.tobago.component.LabelLayout;
 import org.apache.myfaces.tobago.component.RendererTypes;
 import org.apache.myfaces.tobago.component.Tags;
+import org.apache.myfaces.tobago.component.UIOut;
 import org.apache.myfaces.tobago.component.UISelectItem;
+import org.apache.myfaces.tobago.component.UISelectItems;
 import org.apache.myfaces.tobago.component.UISelectManyCheckbox;
 import org.apache.myfaces.tobago.util.ComponentUtils;
 import org.junit.jupiter.api.Assertions;
@@ -153,6 +158,30 @@ public class SelectManyCheckboxRendererUnitTest extends RendererTestBase {
 
     Assertions.assertEquals(
         loadHtml("renderer/selectManyCheckbox/selectManyCheckboxNoSelectionOptionNotRendered.html"),
+        formattedResult());
+  }
+
+  @Test
+  public void labelFacet() throws IOException {
+    final UISelectManyCheckbox c = (UISelectManyCheckbox) ComponentUtils.createComponent(
+        facesContext, Tags.selectManyCheckbox.componentType(), RendererTypes.SelectManyCheckbox, "id");
+    final UISelectItems items = (UISelectItems) ComponentUtils.createComponent(
+        facesContext, Tags.selectItems.componentType(), null, "items");
+    items.setVar("item");
+    items.setValue(getSelectItemSample(3));
+    items.setValueExpression("itemValue", new MockValueExpression("#{item.value}", String.class));
+    items.setValueExpression("itemLabel", new MockValueExpression("#{item.label}", String.class));
+    items.setValueExpression("itemDisabled", new MockValueExpression("#{item.disabled}", Boolean.class));
+    final UIOut out = (UIOut) ComponentUtils.createComponent(
+        facesContext, Tags.out.componentType(), RendererTypes.Out, "out");
+    out.setValueExpression("value", new MockValueExpression("#{item.label}", String.class));
+    out.setLabelLayout(LabelLayout.skip);
+    ComponentUtils.setFacet(items, Facets.label, out);
+    c.getChildren().add(items);
+
+    c.encodeAll(facesContext);
+
+    Assertions.assertEquals(loadHtml("renderer/selectManyCheckbox/selectManyCheckboxLabelFacet.html"),
         formattedResult());
   }
 }
