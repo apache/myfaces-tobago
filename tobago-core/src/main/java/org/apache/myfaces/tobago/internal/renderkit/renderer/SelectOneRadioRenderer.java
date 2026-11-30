@@ -19,9 +19,6 @@
 
 package org.apache.myfaces.tobago.internal.renderkit.renderer;
 
-import jakarta.faces.context.FacesContext;
-import jakarta.faces.model.SelectItem;
-
 import org.apache.myfaces.tobago.component.Attributes;
 import org.apache.myfaces.tobago.context.Markup;
 import org.apache.myfaces.tobago.internal.component.AbstractUIFormBase;
@@ -41,6 +38,8 @@ import org.apache.myfaces.tobago.webapp.TobagoResponseWriter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.model.SelectItem;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 
@@ -175,14 +174,7 @@ public class SelectOneRadioRenderer<T extends AbstractUISelectOneRadio> extends 
           HtmlRendererUtils.encodeImage(writer, image);
         }
 
-        final String label = item.getLabel();
-        if (label != null) {
-          if (item.isEscape()) {
-            writer.writeText(label);
-          } else {
-            writer.write(label);
-          }
-        }
+        encodeSelectItemLabel(facesContext, writer, item);
 
         writer.endElement(HtmlElements.LABEL);
         writer.endElement(HtmlElements.DIV);

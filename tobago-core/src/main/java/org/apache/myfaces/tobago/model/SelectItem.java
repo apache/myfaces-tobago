@@ -23,6 +23,7 @@ import org.apache.myfaces.tobago.component.Visual;
 import org.apache.myfaces.tobago.context.Markup;
 import org.apache.myfaces.tobago.renderkit.css.CustomClass;
 
+import jakarta.faces.component.UIComponent;
 import java.io.Serial;
 
 public class SelectItem extends jakarta.faces.model.SelectItem implements Visual {
@@ -34,6 +35,9 @@ public class SelectItem extends jakarta.faces.model.SelectItem implements Visual
   private String image;
   private Markup markup = Markup.NULL;
   private CustomClass customClass;
+  private transient UIComponent labelFacet;
+  private String var;
+  private transient Object baseItem;
 
   public SelectItem() {
     super();
@@ -115,6 +119,16 @@ public class SelectItem extends jakarta.faces.model.SelectItem implements Visual
     this.markup = markup;
   }
 
+  public SelectItem(
+      final Object value, final String label, final String tip, final boolean disabled, final boolean escape,
+      final boolean noSelectionOption, final String icon, final String image, final Markup markup,
+      final UIComponent labelFacet, final String var, final Object baseItem) {
+    this(value, label, tip, disabled, escape, noSelectionOption, icon, image, markup);
+    this.labelFacet = labelFacet;
+    this.var = var;
+    this.baseItem = baseItem;
+  }
+
   /**
    * Alias name for description.
    */
@@ -168,5 +182,17 @@ public class SelectItem extends jakarta.faces.model.SelectItem implements Visual
   @Override
   public String getRendererType() {
     throw new UnsupportedOperationException();
+  }
+
+  public UIComponent getLabelFacet() {
+    return labelFacet;
+  }
+
+  public String getVar() {
+    return var;
+  }
+
+  public Object getBaseItem() {
+    return baseItem;
   }
 }

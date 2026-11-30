@@ -418,6 +418,42 @@ public abstract class RendererBase<T extends UIComponent> extends Renderer {
     }
   }
 
+  protected void encodeSelectItemLabel(
+      final FacesContext facesContext, final TobagoResponseWriter writer, final SelectItem item) throws IOException {
+    if (item instanceof org.apache.myfaces.tobago.model.SelectItem tobagoSelectItem
+        && tobagoSelectItem.getLabelFacet() != null) {
+      insideBegin(facesContext, Facets.label);
+      final String var = tobagoSelectItem.getVar();
+      final UIComponent labelFacet = tobagoSelectItem.getLabelFacet();
+      if (var != null && !var.isEmpty()) {
+        final Map<String, Object> requestMap = facesContext.getExternalContext().getRequestMap();
+        final boolean hadOldRequestMapVarValue = requestMap.containsKey(var);
+        final Object oldRequestMapVarValue = requestMap.put(var, tobagoSelectItem.getBaseItem());
+        try {
+          labelFacet.encodeAll(facesContext);
+        } finally {
+          if (hadOldRequestMapVarValue) {
+            requestMap.put(var, oldRequestMapVarValue);
+          } else {
+            requestMap.remove(var);
+          }
+        }
+      } else {
+        labelFacet.encodeAll(facesContext);
+      }
+      insideEnd(facesContext, Facets.label);
+    } else {
+      final String label = item.getLabel();
+      if (label != null) {
+        if (item.isEscape()) {
+          writer.writeText(label);
+        } else {
+          writer.write(label);
+        }
+      }
+    }
+  }
+
   protected void renderSelectItems(
       final UIInput component, final TobagoClass optionClass,
       final Iterable<SelectItem> items, final Object[] values, final String[] submittedValues,

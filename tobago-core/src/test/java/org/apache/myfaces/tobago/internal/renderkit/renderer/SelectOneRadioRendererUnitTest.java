@@ -20,9 +20,14 @@
 package org.apache.myfaces.tobago.internal.renderkit.renderer;
 
 import jakarta.faces.component.UIPanel;
+import org.apache.myfaces.test.el.MockValueExpression;
+import org.apache.myfaces.tobago.component.Facets;
+import org.apache.myfaces.tobago.component.LabelLayout;
 import org.apache.myfaces.tobago.component.RendererTypes;
 import org.apache.myfaces.tobago.component.Tags;
+import org.apache.myfaces.tobago.component.UIOut;
 import org.apache.myfaces.tobago.component.UISelectItem;
+import org.apache.myfaces.tobago.component.UISelectItems;
 import org.apache.myfaces.tobago.component.UISelectOneRadio;
 import org.apache.myfaces.tobago.component.UISelectReference;
 import org.apache.myfaces.tobago.util.ComponentUtils;
@@ -104,4 +109,26 @@ public class SelectOneRadioRendererUnitTest extends RendererTestBase {
     Assertions.assertEquals(loadHtml("renderer/selectOneRadio/selectReference.html"), formattedResult());
   }
 
+  @Test
+  public void labelFacet() throws IOException {
+    final UISelectOneRadio c = (UISelectOneRadio) ComponentUtils.createComponent(
+        facesContext, Tags.selectOneRadio.componentType(), RendererTypes.SelectOneRadio, "id");
+    final UISelectItems items = (UISelectItems) ComponentUtils.createComponent(
+        facesContext, Tags.selectItems.componentType(), null, "items");
+    items.setVar("item");
+    items.setValue(getSelectItemSample(3));
+    items.setValueExpression("itemValue", new MockValueExpression("#{item.value}", String.class));
+    items.setValueExpression("itemLabel", new MockValueExpression("#{item.label}", String.class));
+    items.setValueExpression("itemDisabled", new MockValueExpression("#{item.disabled}", Boolean.class));
+    final UIOut out = (UIOut) ComponentUtils.createComponent(
+        facesContext, Tags.out.componentType(), RendererTypes.Out, "out");
+    out.setValueExpression("value", new MockValueExpression("#{item.label}", String.class));
+    out.setLabelLayout(LabelLayout.skip);
+    ComponentUtils.setFacet(items, Facets.label, out);
+    c.getChildren().add(items);
+
+    c.encodeAll(facesContext);
+
+    Assertions.assertEquals(loadHtml("renderer/selectOneRadio/selectOneRadioLabelFacet.html"), formattedResult());
+  }
 }

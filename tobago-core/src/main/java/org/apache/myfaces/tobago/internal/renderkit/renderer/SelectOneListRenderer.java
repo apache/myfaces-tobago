@@ -326,10 +326,7 @@ public class SelectOneListRenderer<T extends AbstractUISelectOneList> extends Se
       String icon = tobagoSelectItem.getIcon();
       HtmlRendererUtils.encodeIcon(writer, icon);
     }
-    final String label = item.getLabel();
-    if (label != null) {
-      writer.writeText(label);
-    }
+    encodeSelectItemLabel(facesContext, writer, item);
     writer.endElement(HtmlElements.TD);
     writer.endElement(HtmlElements.TR);
   }

@@ -81,6 +81,29 @@
     </tc:selectOneRadio>
   </tc:section>
 
+  <tc:section label="Label facet">
+    <tc:selectOneRadio>
+      <tc:selectItem itemValue="solis">
+        <f:facet name="label">
+          <div>Sun</div>
+          <small class="text-body-secondary">Diameter: 1.392.684 km</small>
+        </f:facet>
+      </tc:selectItem>
+      <tc:selectItem itemValue="luna">
+        <f:facet name="label">
+          <div>Moon</div>
+          <small class="text-body-secondary">Diameter: 3.475 km</small>
+        </f:facet>
+      </tc:selectItem>
+      <tc:selectItem itemValue="siriusA">
+        <f:facet name="label">
+          <div>Sirius A</div>
+          <small class="text-body-secondary">Diameter: 2.382.882 km</small>
+        </f:facet>
+      </tc:selectItem>
+    </tc:selectOneRadio>
+  </tc:section>
+
   <tc:section label="Simple Usage">
     <p>Add number1 to number2 or subtract number2 from number1.</p>
     <p>The radiobuttons are hardcoded with
@@ -133,7 +156,8 @@
     <tc:segmentLayout medium="4seg 4seg 4seg">
       <tc:box>
         First and second giant planets:
-        <tc:selectOneRadio id="giant0" value="#{selectOneRadioController.selectedGiantPlanet}" renderRange="0,1" labelLayout="segmentRight">
+        <tc:selectOneRadio id="giant0" value="#{selectOneRadioController.selectedGiantPlanet}" renderRange="0,1"
+                           labelLayout="segmentRight">
           <f:selectItems value="#{astroData.giantPlanets}"/>
         </tc:selectOneRadio>
       </tc:box>
@@ -167,22 +191,26 @@
         First and second giant planets:
         <tc:selectOneRadio id="group0" group="giantGroup" labelLayout="segmentRight"
                            value="#{selectOneRadioController.selectedGiantPlanet}">
-          <f:selectItem id="si0" itemValue="#{astroData.giantPlanets[0].value}" itemLabel="#{astroData.giantPlanets[0].label}"/>
-          <f:selectItem id="si1" itemValue="#{astroData.giantPlanets[1].value}" itemLabel="#{astroData.giantPlanets[1].label}"/>
+          <f:selectItem id="si0" itemValue="#{astroData.giantPlanets[0].value}"
+                        itemLabel="#{astroData.giantPlanets[0].label}"/>
+          <f:selectItem id="si1" itemValue="#{astroData.giantPlanets[1].value}"
+                        itemLabel="#{astroData.giantPlanets[1].label}"/>
         </tc:selectOneRadio>
       </tc:box>
 
       <tc:box>
         Discovered #{astroData.giantPlanets[2].value.discoveryDate}:
         <tc:selectOneRadio id="group2" group="giantGroup" labelLayout="segmentRight">
-          <f:selectItem id="si2" itemValue="#{astroData.giantPlanets[2].value}" itemLabel="#{astroData.giantPlanets[2].label}"/>
+          <f:selectItem id="si2" itemValue="#{astroData.giantPlanets[2].value}"
+                        itemLabel="#{astroData.giantPlanets[2].label}"/>
         </tc:selectOneRadio>
       </tc:box>
 
       <tc:box>
         Discovered #{astroData.giantPlanets[3].value.discoveryDate}:
         <tc:selectOneRadio id="group3" group="giantGroup" labelLayout="segmentRight">
-          <f:selectItem id="si3" itemValue="#{astroData.giantPlanets[3].value}" itemLabel="#{astroData.giantPlanets[3].label}"/>
+          <f:selectItem id="si3" itemValue="#{astroData.giantPlanets[3].value}"
+                        itemLabel="#{astroData.giantPlanets[3].label}"/>
         </tc:selectOneRadio>
       </tc:box>
     </tc:segmentLayout>

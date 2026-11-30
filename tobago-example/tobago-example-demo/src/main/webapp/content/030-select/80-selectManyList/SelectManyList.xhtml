@@ -120,4 +120,36 @@
       <tc:selectItems value="#{selectItemGroupController.planetGroups}"/>
     </tc:selectManyList>
   </tc:section>
+
+  <tc:section label="Label facet">
+    <p>Use a <code>label</code> facet in <code class="language-markup">&lt;tc:selectItems/></code> or
+      <code class="language-markup">&lt;tc:selectItem/></code> to render custom content for an entry in the option
+      list. The variable defined by the <code>var</code> attribute of
+      <code class="language-markup">&lt;tc:selectItems/></code> is available inside the facet.
+      The badges of the selected entries still show the <code>itemLabel</code>.</p>
+    <demo-highlight language="markup">
+&lt;tc:selectManyList label="Planets" expanded="true"&gt;
+  &lt;tc:selectItems value="\#{controller.planets}"
+                  var="planet" itemLabel="\#{planet.name}" itemValue="\#{planet}"&gt;
+    &lt;f:facet name="label"&gt;
+      &lt;div&gt;&lt;tc:out value="\#{planet.name}" plain="true"/&gt;&lt;/div&gt;
+      &lt;small class="text-body-secondary"&gt;
+        &lt;tc:out value="Orbital period: \#{planet.period} days" plain="true"/&gt;
+      &lt;/small&gt;
+    &lt;/f:facet&gt;
+  &lt;/tc:selectItems&gt;
+&lt;/tc:selectManyList&gt;
+    </demo-highlight>
+    <tc:selectManyList id="labelFacet" label="Planets" expanded="true">
+      <tc:selectItems value="#{selectManyListController.planets}"
+                      var="planet" itemLabel="#{planet.name}" itemValue="#{planet}">
+        <f:facet name="label">
+          <div><tc:out value="#{planet.name}" plain="true"/></div>
+          <small class="text-body-secondary">
+            <tc:out value="Orbital period: #{planet.period} days" plain="true"/>
+          </small>
+        </f:facet>
+      </tc:selectItems>
+    </tc:selectManyList>
+  </tc:section>
 </ui:composition>

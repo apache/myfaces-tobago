@@ -20,10 +20,12 @@
 package org.apache.myfaces.tobago.internal.taglib.component;
 
 import org.apache.myfaces.tobago.apt.annotation.DynamicExpression;
+import org.apache.myfaces.tobago.apt.annotation.Facet;
 import org.apache.myfaces.tobago.apt.annotation.Tag;
 import org.apache.myfaces.tobago.apt.annotation.TagAttribute;
 import org.apache.myfaces.tobago.apt.annotation.UIComponentTag;
 import org.apache.myfaces.tobago.apt.annotation.UIComponentTagAttribute;
+import org.apache.myfaces.tobago.component.Facets;
 import org.apache.myfaces.tobago.internal.taglib.declaration.HasBinding;
 import org.apache.myfaces.tobago.internal.taglib.declaration.HasId;
 import org.apache.myfaces.tobago.internal.taglib.declaration.HasItemIcon;
@@ -41,7 +43,11 @@ import org.apache.myfaces.tobago.internal.taglib.declaration.HasTip;
     uiComponent = "org.apache.myfaces.tobago.component.UISelectItems",
     uiComponentFacesClass = "jakarta.faces.component.UISelectItems",
     isComponentAlreadyDefined = false,
-    allowedChildComponents = "NONE")
+    allowedChildComponents = "NONE",
+    facets = {
+        @Facet(name = Facets.LABEL,
+            description = "Custom content at the label position. The facet replaces the itemLabel. It applies to"
+                + " tc:selectOneRadio, tc:selectManyCheckbox, tc:selectOneList and tc:selectManyList.")})
 public interface SelectItemsTagDeclaration extends HasId, HasBinding, HasItemLabel, HasItemIcon, HasItemImage, HasTip {
 
   /**
