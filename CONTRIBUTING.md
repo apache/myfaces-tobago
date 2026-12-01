@@ -64,6 +64,8 @@ The body should include the motivation for the change and contrast this with pre
 The footer should contain any information about **Breaking Changes** and is also the place to
 reference Jira issues that this commit **Issue: TOBAGO-XXXX**.
 
+If the commit contains AI-generated code, disclose the AI assistance using **Assisted-by:**.
+
 [git-commit-msg]: http://karma-runner.github.io/6.1/dev/git-commit-msg.html
 
 [angular-commit-message-format]: https://github.com/angular/material/blob/master/.github/CONTRIBUTING.md#-commit-message-format
