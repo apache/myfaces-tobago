@@ -271,15 +271,6 @@ $icon-sort-numbers: (
     min-width: 0;
   }
 
-  .tobago-select-item-group {
-    font-weight: bold;
-    pointer-events: none;
-  }
-
-  .tobago-select-item span {
-    padding-left: 0.75rem;
-  }
-
   .tobago-select-field {
     display: flex;
     align-items: center;
@@ -357,6 +348,15 @@ $icon-sort-numbers: (
       }
 
       tbody tr {
+        &.tobago-select-item-group {
+          font-weight: bold;
+          pointer-events: none;
+        }
+
+        &.tobago-select-item.tobago-nested td {
+          padding-left: calc($table-cell-padding-x * 2);
+        }
+
         cursor: pointer;
 
         td {
