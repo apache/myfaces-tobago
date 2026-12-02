@@ -97,4 +97,12 @@
     </tc:selectManyListbox>
     <tc:out id="desertOutput" label="Selected Desets" value="#{selectManyListboxController.selectedDeserts}"/>
   </tc:section>
+
+  <tc:section label="SelectItemGroup">
+    <p>Items can be grouped by using <code>jakarta.faces.model.SelectItemGroup</code>. A
+      <code>SelectItemGroup</code> contains a label and a list of <code>SelectItem</code>s.</p>
+    <tc:selectManyListbox id="selectItemGroup" label="Planet" size="11">
+      <tc:selectItems value="#{selectItemGroupController.planetGroups}"/>
+    </tc:selectManyListbox>
+  </tc:section>
 </ui:composition>

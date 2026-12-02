@@ -105,4 +105,12 @@
       <f:selectItems value="#{selectOneChoiceController.moons}"/>
     </tc:selectOneChoice>
   </tc:section>
+
+  <tc:section label="SelectItemGroup">
+    <p>Items can be grouped by using <code>jakarta.faces.model.SelectItemGroup</code>. A
+      <code>SelectItemGroup</code> contains a label and a list of <code>SelectItem</code>s.</p>
+    <tc:selectOneChoice id="selectItemGroup" label="Planet">
+      <tc:selectItems value="#{selectItemGroupController.planetGroups}"/>
+    </tc:selectOneChoice>
+  </tc:section>
 </ui:composition>
