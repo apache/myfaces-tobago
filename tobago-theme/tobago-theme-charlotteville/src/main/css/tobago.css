@@ -14267,6 +14267,15 @@ tobago-in .tobago-dropdown-menu-anchor .tobago-options .table.tobago-small {
   font-size: .875rem;
 }
 
+tobago-in .tobago-dropdown-menu-anchor .tobago-options .table tbody tr.tobago-select-item-group {
+  pointer-events: none;
+  font-weight: bold;
+}
+
+tobago-in .tobago-dropdown-menu-anchor .tobago-options .table tbody tr.tobago-select-item.tobago-nested td {
+  padding-left: 1rem;
+}
+
 tobago-in .tobago-dropdown-menu-anchor .tobago-options .table tbody tr {
   cursor: pointer;
 }
@@ -14867,6 +14876,15 @@ tobago-page .tobago-page-menuStore .tobago-options .table.tobago-small {
   font-size: .875rem;
 }
 
+tobago-page .tobago-page-menuStore .tobago-options .table tbody tr.tobago-select-item-group {
+  pointer-events: none;
+  font-weight: bold;
+}
+
+tobago-page .tobago-page-menuStore .tobago-options .table tbody tr.tobago-select-item.tobago-nested td {
+  padding-left: 1rem;
+}
+
 tobago-page .tobago-page-menuStore .tobago-options .table tbody tr {
   cursor: pointer;
 }
@@ -15236,15 +15254,6 @@ tobago-select-one-list .dropdown {
   min-width: 0;
 }
 
-tobago-select-one-list .tobago-select-item-group {
-  pointer-events: none;
-  font-weight: bold;
-}
-
-tobago-select-one-list .tobago-select-item span {
-  padding-left: .75rem;
-}
-
 tobago-select-one-list .tobago-select-field {
   align-items: center;
   display: flex;
@@ -15322,6 +15331,15 @@ tobago-select-one-list .tobago-options .table.tobago-large {
 
 tobago-select-one-list .tobago-options .table.tobago-small {
   font-size: .875rem;
+}
+
+tobago-select-one-list .tobago-options .table tbody tr.tobago-select-item-group {
+  pointer-events: none;
+  font-weight: bold;
+}
+
+tobago-select-one-list .tobago-options .table tbody tr.tobago-select-item.tobago-nested td {
+  padding-left: 1rem;
 }
 
 tobago-select-one-list .tobago-options .table tbody tr {
@@ -15493,15 +15511,6 @@ tobago-select-many-list .dropdown {
   min-width: 0;
 }
 
-tobago-select-many-list .tobago-select-item-group {
-  pointer-events: none;
-  font-weight: bold;
-}
-
-tobago-select-many-list .tobago-select-item span {
-  padding-left: .75rem;
-}
-
 tobago-select-many-list .tobago-select-field {
   align-items: center;
   display: flex;
@@ -15579,6 +15588,15 @@ tobago-select-many-list .tobago-options .table.tobago-large {
 
 tobago-select-many-list .tobago-options .table.tobago-small {
   font-size: .875rem;
+}
+
+tobago-select-many-list .tobago-options .table tbody tr.tobago-select-item-group {
+  pointer-events: none;
+  font-weight: bold;
+}
+
+tobago-select-many-list .tobago-options .table tbody tr.tobago-select-item.tobago-nested td {
+  padding-left: 1rem;
 }
 
 tobago-select-many-list .tobago-options .table tbody tr {
