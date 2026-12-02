@@ -41,3 +41,4 @@ ij_java_doc_keep_empty_throws_tag = false
 ij_java_imports_layout = *,|,jakarta.**,javax.**,java.**,|,$*
 ij_java_class_count_to_use_import_on_demand = 999
 ij_java_names_count_to_use_import_on_demand = 999
+ij_java_binary_operation_sign_on_next_line = true
