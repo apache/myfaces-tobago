@@ -112,4 +112,12 @@
                               query="#{selectManyListController.query}" minimumCharacters="2"/>
     </tc:selectManyList>
   </tc:section>
+
+  <tc:section label="SelectItemGroup">
+    <p>Items can be grouped by using <code>jakarta.faces.model.SelectItemGroup</code>. A
+      <code>SelectItemGroup</code> contains a label and a list of <code>SelectItem</code>s.</p>
+    <tc:selectManyList id="selectItemGroup" label="Planet" expanded="true">
+      <tc:selectItems value="#{selectItemGroupController.planetGroups}"/>
+    </tc:selectManyList>
+  </tc:section>
 </ui:composition>
