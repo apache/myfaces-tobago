@@ -79,6 +79,7 @@ public enum TobagoClass implements CssItem {
   LINK("tobago-link"),
   MESSAGES("tobago-messages"),
   MESSAGES__CONTAINER("tobago-messages-container"),
+  NESTED("tobago-nested"),
   NOW("tobago-now"),
   NUMBER("tobago-number"),
   NO__ENTRIES("tobago-no-entries"),

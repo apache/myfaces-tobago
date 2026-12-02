@@ -325,6 +325,7 @@ public class SelectManyListRenderer<T extends AbstractUISelectManyList> extends 
     }
     writer.writeClassAttribute(
         TobagoClass.SELECT__ITEM,
+        group ? TobagoClass.NESTED : null,
         contains ? BootstrapClass.TABLE_PRIMARY : null,
         disabled || item.isDisabled() ? TobagoClass.DISABLED : null,
         disabled || item.isDisabled() ? BootstrapClass.DISABLED : null);
@@ -332,9 +333,6 @@ public class SelectManyListRenderer<T extends AbstractUISelectManyList> extends 
 
     writer.startElement(HtmlElements.TD);
     writer.writeAttribute(HtmlAttributes.VALUE, formattedValue, true);
-    if (group) {
-      writer.startElement(HtmlElements.SPAN);
-    }
     if (item instanceof org.apache.myfaces.tobago.model.SelectItem tobagoSelectItem) {
       String icon = tobagoSelectItem.getIcon();
       if (icon != null && !icon.isEmpty()) {
@@ -348,9 +346,6 @@ public class SelectManyListRenderer<T extends AbstractUISelectManyList> extends 
       } else {
         writer.write(label);
       }
-    }
-    if (group) {
-      writer.endElement(HtmlElements.SPAN);
     }
     writer.endElement(HtmlElements.TD);
     writer.endElement(HtmlElements.TR);

@@ -315,15 +315,13 @@ public class SelectOneListRenderer<T extends AbstractUISelectOneList> extends Se
     writer.writeAttribute(DataAttributes.VALUE, formattedValue, true);
     writer.writeClassAttribute(
         TobagoClass.SELECT__ITEM,
+        group ? TobagoClass.NESTED : null,
         contains ? BootstrapClass.TABLE_PRIMARY : null,
         disabled || item.isDisabled() ? TobagoClass.DISABLED : null,
         disabled || item.isDisabled() ? BootstrapClass.DISABLED : null);
     writer.writeAttribute(HtmlAttributes.TABINDEX, -1);
     writer.startElement(HtmlElements.TD);
     writer.writeAttribute(HtmlAttributes.VALUE, formattedValue, true);
-    if (group) {
-      writer.startElement(HtmlElements.SPAN);
-    }
     if (item instanceof org.apache.myfaces.tobago.model.SelectItem tobagoSelectItem) {
       String icon = tobagoSelectItem.getIcon();
       HtmlRendererUtils.encodeIcon(writer, icon);
@@ -331,9 +329,6 @@ public class SelectOneListRenderer<T extends AbstractUISelectOneList> extends Se
     final String label = item.getLabel();
     if (label != null) {
       writer.writeText(label);
-    }
-    if (group) {
-      writer.endElement(HtmlElements.SPAN);
     }
     writer.endElement(HtmlElements.TD);
     writer.endElement(HtmlElements.TR);

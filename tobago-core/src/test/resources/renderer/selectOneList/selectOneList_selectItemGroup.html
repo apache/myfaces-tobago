@@ -1,0 +1,54 @@
+<!--
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+-->
+
+<tobago-select-one-list id='id' class='tobago-auto-spacing'>
+<select id='id::field' name='id' class='d-none' size='2'>
+<optgroup label='B-type main-sequence stars'>
+<option value='Regulus'>Regulus</option>
+<option value='Algol A'>Algol A</option>
+<option value='Acrux'>Acrux</option></optgroup>
+<optgroup label='G-type main-sequence stars'>
+<option value='Alpha Centauri A'>Alpha Centauri A</option>
+<option value='Tau Ceti'>Tau Ceti</option>
+<option value='51 Pegasi'>51 Pegasi</option></optgroup></select>
+<div class='dropdown'>
+<div id='id::selectField' name='id' class='form-select tobago-select-field' aria-expanded='false'>
+<i></i>
+<span></span>
+<input type='search' id='id::filter' class='tobago-filter form-control' autocomplete='off' readonly='readonly'></div>
+<div class='tobago-options tobago-dropdown-menu' name='id' data-tobago-for='id'>
+<table class='table table-hover table-sm'>
+<tbody>
+<tr class='tobago-select-item-group disabled' tabindex='-1'>
+<td>B-type main-sequence stars</td></tr>
+<tr data-tobago-value='Regulus' class='tobago-select-item tobago-nested' tabindex='-1'>
+<td value='Regulus'>Regulus</td></tr>
+<tr data-tobago-value='Algol A' class='tobago-select-item tobago-nested' tabindex='-1'>
+<td value='Algol A'>Algol A</td></tr>
+<tr data-tobago-value='Acrux' class='tobago-select-item tobago-nested' tabindex='-1'>
+<td value='Acrux'>Acrux</td></tr>
+<tr class='tobago-select-item-group disabled' tabindex='-1'>
+<td>G-type main-sequence stars</td></tr>
+<tr data-tobago-value='Alpha Centauri A' class='tobago-select-item tobago-nested' tabindex='-1'>
+<td value='Alpha Centauri A'>Alpha Centauri A</td></tr>
+<tr data-tobago-value='Tau Ceti' class='tobago-select-item tobago-nested' tabindex='-1'>
+<td value='Tau Ceti'>Tau Ceti</td></tr>
+<tr data-tobago-value='51 Pegasi' class='tobago-select-item tobago-nested' tabindex='-1'>
+<td value='51 Pegasi'>51 Pegasi</td></tr></tbody>
+<tfoot>
+<tr class='tobago-no-entries d-none'>
+<td>---</td></tr></tfoot></table></div></div></tobago-select-one-list>

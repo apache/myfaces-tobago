@@ -22,12 +22,15 @@ package org.apache.myfaces.tobago.internal.renderkit.renderer;
 import org.apache.myfaces.tobago.component.RendererTypes;
 import org.apache.myfaces.tobago.component.Tags;
 import org.apache.myfaces.tobago.component.UISelectItem;
+import org.apache.myfaces.tobago.component.UISelectItems;
 import org.apache.myfaces.tobago.component.UISelectManyList;
 import org.apache.myfaces.tobago.util.ComponentUtils;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import jakarta.faces.component.behavior.AjaxBehavior;
+import jakarta.faces.model.SelectItem;
+import jakarta.faces.model.SelectItemGroup;
 import java.io.IOException;
 import java.util.Arrays;
 
@@ -148,5 +151,45 @@ public class SelectManyListRendererUnitTest extends RendererTestBase {
 
     Assertions.assertEquals(loadHtml("renderer/selectManyList/selectManyList_readonly-disabled_placeholder.html"),
         formattedResult());
+  }
+
+  @Test
+  public void selectItemGroup() throws IOException {
+    final UISelectManyList c = createManyListWithSelectItemGroups();
+    c.setExpanded(false);
+
+    c.encodeAll(facesContext);
+
+    Assertions.assertEquals(loadHtml("renderer/selectManyList/selectManyList_selectItemGroup.html"), formattedResult());
+  }
+
+  @Test
+  public void selectItemGroupExpanded() throws IOException {
+    final UISelectManyList c = createManyListWithSelectItemGroups();
+    c.setExpanded(true);
+
+    c.encodeAll(facesContext);
+
+    Assertions.assertEquals(loadHtml("renderer/selectManyList/selectManyList_selectItemGroup_expanded.html"),
+        formattedResult());
+  }
+
+  private UISelectManyList createManyListWithSelectItemGroups() {
+    final UISelectManyList c = (UISelectManyList) ComponentUtils.createComponent(
+        facesContext, Tags.selectManyList.componentType(), RendererTypes.SelectManyList, "id");
+    final UISelectItems items = (UISelectItems) ComponentUtils.createComponent(
+        facesContext, Tags.selectItems.componentType(), null, "items");
+    items.setValue(new SelectItem[]{
+        new SelectItemGroup("B-type main-sequence stars", null, false,
+            new SelectItem("Regulus"),
+            new SelectItem("Algol A"),
+            new SelectItem("Acrux")),
+        new SelectItemGroup("G-type main-sequence stars", null, false,
+            new SelectItem("Alpha Centauri A"),
+            new SelectItem("Tau Ceti"),
+            new SelectItem("51 Pegasi"))
+    });
+    c.getChildren().add(items);
+    return c;
   }
 }
