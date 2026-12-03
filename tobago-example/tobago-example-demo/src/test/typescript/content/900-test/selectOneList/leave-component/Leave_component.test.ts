@@ -49,7 +49,7 @@ test.describe("900-test/selectOneList/leave-component/Leave_component.xhtml", ()
     await expect(selectOneList).toContainClass("tobago-focus");
     await expect(filterInput).toHaveValue("a");
     await expect(dropdownMenu).toContainClass("show");
-    await expect(hiddenSelectItems).toHaveCount(5);
+    await expect(hiddenSelectItems).toHaveCount(4);
 
     await submit.focus();
     await expect(submit).toBeFocused();

@@ -60,7 +60,7 @@ public class SelectManyListController implements Serializable {
 
   @PostConstruct
   public void init() {
-    planets = astroData.getSatellites("Sun");
+    planets = astroData.getPlanets();
     resetSelectedPlanets();
 
     try (BufferedReader reader = new BufferedReader(new InputStreamReader(

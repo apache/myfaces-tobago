@@ -50,7 +50,7 @@ public class AstroData implements Serializable {
   private final List<SolarObject> dataList;
   private final Map<String, SolarObject> dataMap;
 
-  private final List<SelectItem> planets;
+  private final List<SolarObject> planets;
   private final List<SelectItem> terrestrialPlanets;
   private final List<SelectItem> giantPlanets;
 
@@ -72,7 +72,7 @@ public class AstroData implements Serializable {
     }
 
     planets = findByName("Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune")
-        .map(planet -> new SelectItem(planet, planet.getName())).collect(Collectors.toList());
+        .collect(Collectors.toList());
     terrestrialPlanets = findByName("Mercury", "Venus", "Earth", "Mars")
         .map(planet -> new SelectItem(planet, planet.getName())).collect(Collectors.toList());
     giantPlanets = findByName("Jupiter", "Saturn", "Uranus", "Neptune")
@@ -147,7 +147,7 @@ public class AstroData implements Serializable {
     return list;
   }
 
-  public List<SelectItem> getPlanets() {
+  public List<SolarObject> getPlanets() {
     return planets;
   }
 

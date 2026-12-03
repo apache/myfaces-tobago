@@ -228,11 +228,11 @@ test.describe("900-test/popup/dropdown/Dropdown.xhtml", () => {
     const selectOneList = page.locator("[id='page:mainForm:popup:selectOneList']");
     const selectOneListMenu = page.locator(".tobago-dropdown-menu[data-tobago-for='page:mainForm:popup:selectOneList']");
     const selectOneListMercuryRow = selectOneListMenu.locator("tr[data-tobago-value='Mercury']");
-    const selectOneListPlutoRow = selectOneListMenu.locator("tr[data-tobago-value='Pluto']");
+    const selectOneListNeptunRow = selectOneListMenu.locator("tr[data-tobago-value='Neptune']");
     const selectManyList = page.locator("[id='page:mainForm:popup:selectManyList']");
     const selectManyListMenu = page.locator(".tobago-dropdown-menu[data-tobago-for='page:mainForm:popup:selectManyList']");
     const selectManyListMercuryRow = selectManyListMenu.locator("tr[data-tobago-value='Mercury']");
-    const selectManyListPlutoRow = selectManyListMenu.locator("tr[data-tobago-value='Pluto']");
+    const selectManyListNeptunRow = selectManyListMenu.locator("tr[data-tobago-value='Neptune']");
     const musicPlayerButton = page.locator("[id='page:mainForm:popup:musicPlayerButton::command']");
     const play = page.locator("[id='page:mainForm:popup:play']");
     const track = page.locator("[id='page:mainForm:popup:track::command']");
@@ -295,11 +295,11 @@ test.describe("900-test/popup/dropdown/Dropdown.xhtml", () => {
     await page.keyboard.press("Tab");
     await page.keyboard.up("Shift");
     await expect(selectOneListMercuryRow).not.toContainClass("tobago-preselect");
-    await expect(selectOneListPlutoRow).toBeVisible();
-    await expect(selectOneListPlutoRow).toContainClass("tobago-preselect");
+    await expect(selectOneListNeptunRow).toBeVisible();
+    await expect(selectOneListNeptunRow).toContainClass("tobago-preselect");
     await page.keyboard.press("Escape");
     await expect(selectOneListMercuryRow).not.toBeVisible();
-    await expect(selectOneListPlutoRow).not.toBeVisible();
+    await expect(selectOneListNeptunRow).not.toBeVisible();
 
     //selectManyList
     await expect(selectManyList).not.toContainClass("tobago-focus");
@@ -314,11 +314,11 @@ test.describe("900-test/popup/dropdown/Dropdown.xhtml", () => {
     await page.keyboard.press("Tab");
     await page.keyboard.up("Shift");
     await expect(selectManyListMercuryRow).not.toContainClass("tobago-preselect");
-    await expect(selectManyListPlutoRow).toBeVisible();
-    await expect(selectManyListPlutoRow).toContainClass("tobago-preselect");
+    await expect(selectManyListNeptunRow).toBeVisible();
+    await expect(selectManyListNeptunRow).toContainClass("tobago-preselect");
     await page.keyboard.press("Escape");
     await expect(selectManyListMercuryRow).not.toBeVisible();
-    await expect(selectManyListPlutoRow).not.toBeVisible();
+    await expect(selectManyListNeptunRow).not.toBeVisible();
 
     //MusicPlayer dropdown menu
     await expect(musicPlayerButton).not.toBeFocused();

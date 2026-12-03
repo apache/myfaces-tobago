@@ -49,7 +49,7 @@ public class DeselectController implements Serializable {
 
   @PostConstruct
   public void init() {
-    planets = astroData.getSatellites("Sun");
+    planets = astroData.getPlanets();
   }
 
   public void reset() {

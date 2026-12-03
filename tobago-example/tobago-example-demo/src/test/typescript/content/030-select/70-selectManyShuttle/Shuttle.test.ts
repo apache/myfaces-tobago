@@ -37,13 +37,13 @@ test.describe("030-select/70-selectManyShuttle/Shuttle.xhtml", () => {
     await expect(output).toHaveText("[]");
     await addAllButton.click();
     await expect(unselectedOptions).toHaveCount(0);
-    await expect(selectedOptions).toHaveCount(9);
+    await expect(selectedOptions).toHaveCount(8);
     await submitButton.click();
-    await expect(output).toHaveText("[Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto]");
+    await expect(output).toHaveText("[Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune]");
     await expect(page.locator("[id='page:searchForm:search::field']")).toBeFocused();
 
     await removeAllButton.click();
-    await expect(unselectedOptions).toHaveCount(9);
+    await expect(unselectedOptions).toHaveCount(8);
     await expect(selectedOptions).toHaveCount(0);
     await submitButton.click();
     await expect(output).toHaveText("[]");
@@ -51,7 +51,7 @@ test.describe("030-select/70-selectManyShuttle/Shuttle.xhtml", () => {
 
     await page.locator("[id='page:mainForm:submitExample::unselected']").selectOption([{index: 0}, {index: 1}, {index: 2}, {index: 3}, {index: 4}]);
     await addButton.click();
-    await expect(unselectedOptions).toHaveCount(4);
+    await expect(unselectedOptions).toHaveCount(3);
     await expect(selectedOptions).toHaveCount(5);
     await submitButton.click();
     await expect(output).toHaveText("[Mercury, Venus, Earth, Mars, Jupiter]");
@@ -59,7 +59,7 @@ test.describe("030-select/70-selectManyShuttle/Shuttle.xhtml", () => {
 
     await page.locator("[id='page:mainForm:submitExample::selected']").selectOption([{index: 2}, {index: 3}]);
     await removeButton.click();
-    await expect(unselectedOptions).toHaveCount(6);
+    await expect(unselectedOptions).toHaveCount(5);
     await expect(selectedOptions).toHaveCount(3);
     await submitButton.click();
     await expect(output).toHaveText("[Mercury, Venus, Jupiter]");
@@ -119,33 +119,33 @@ test.describe("030-select/70-selectManyShuttle/Shuttle.xhtml", () => {
     await expect(output).toHaveText("[]");
     await addAllButton.click();
     await expect(unselectedOptions).toHaveCount(0);
-    await expect(selectedOptions).toHaveCount(9);
+    await expect(selectedOptions).toHaveCount(8);
     await submitButton.click();
-    await expect(output).toHaveText("[Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto]");
+    await expect(output).toHaveText("[Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune]");
 
-    //Neptun, Pluto -> top
-    await page.locator("[id='page:mainForm:favoriteExample::selected']").selectOption([{index: 7}, {index: 8}]);
+    //Uranus, Neptun -> top
+    await page.locator("[id='page:mainForm:favoriteExample::selected']").selectOption([{index: 6}, {index: 7}]);
     await topButton.click();
     await submitButton.click();
-    await expect(output).toHaveText("[Neptune, Pluto, Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus]");
+    await expect(output).toHaveText("[Uranus, Neptune, Mercury, Venus, Earth, Mars, Jupiter, Saturn]");
 
     //Earth -> 2 times up
     await page.locator("[id='page:mainForm:favoriteExample::selected']").selectOption([{index: 4}]);
     await upButton.click();
     await upButton.click();
     await submitButton.click();
-    await expect(output).toHaveText("[Neptune, Pluto, Earth, Mercury, Venus,  Mars, Jupiter, Saturn, Uranus]");
+    await expect(output).toHaveText("[Uranus, Neptune, Earth, Mercury, Venus, Mars, Jupiter, Saturn]");
 
     //Venus, Mars -> 1 times down
     await page.locator("[id='page:mainForm:favoriteExample::selected']").selectOption([{index: 4}, {index: 5}]);
     await downButton.click();
     await submitButton.click();
-    await expect(output).toHaveText("[Neptune, Pluto, Earth, Mercury, Jupiter, Venus, Mars, Saturn, Uranus]");
+    await expect(output).toHaveText("[Uranus, Neptune, Earth, Mercury, Jupiter, Venus, Mars, Saturn]");
 
     //Mercury -> bottom
     await page.locator("[id='page:mainForm:favoriteExample::selected']").selectOption([{index: 3}]);
     await bottomButton.click();
     await submitButton.click();
-    await expect(output).toHaveText("[Neptune, Pluto, Earth, Jupiter, Venus, Mars, Saturn, Uranus, Mercury]");
+    await expect(output).toHaveText("[Uranus, Neptune, Earth, Jupiter, Venus, Mars, Saturn, Mercury]");
   });
 });

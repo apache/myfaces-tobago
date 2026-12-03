@@ -50,7 +50,7 @@ public class SelectManyShuttleController implements Serializable {
 
   @PostConstruct
   public void init() {
-    planets = astroData.getSatellites("Sun");
+    planets = astroData.getPlanets();
   }
 
   public List<SolarObject> getPlanets() {
