@@ -88,7 +88,6 @@ test.describe("900-test/selectOneList/SelectOneList.xhtml", () => {
     const saturnRowFn = page.locator(".tobago-options[name='page:mainForm:selectedFilter'] tr[data-tobago-value='Saturn']");
     const uranusRowFn = page.locator(".tobago-options[name='page:mainForm:selectedFilter'] tr[data-tobago-value='Uranus']");
     const neptuneRowFn = page.locator(".tobago-options[name='page:mainForm:selectedFilter'] tr[data-tobago-value='Neptune']");
-    const plutoRowFn = page.locator(".tobago-options[name='page:mainForm:selectedFilter'] tr[data-tobago-value='Pluto']");
     const noEntriesRowFn = page.locator(".tobago-options[name='page:mainForm:selectedFilter'] tr.tobago-no-entries");
 
     await searchFn.fill("");
@@ -103,7 +102,6 @@ test.describe("900-test/selectOneList/SelectOneList.xhtml", () => {
     await expect(saturnRowFn).not.toContainClass("d-none");
     await expect(uranusRowFn).not.toContainClass("d-none");
     await expect(neptuneRowFn).not.toContainClass("d-none");
-    await expect(plutoRowFn).not.toContainClass("d-none");
     await expect(noEntriesRowFn).toContainClass("d-none");
 
     await searchFn.fill("M");
@@ -117,7 +115,6 @@ test.describe("900-test/selectOneList/SelectOneList.xhtml", () => {
     await expect(saturnRowFn).toContainClass("d-none");
     await expect(uranusRowFn).toContainClass("d-none");
     await expect(neptuneRowFn).toContainClass("d-none");
-    await expect(plutoRowFn).toContainClass("d-none");
     await expect(noEntriesRowFn).toContainClass("d-none");
 
     await searchFn.fill("Ma");
@@ -131,7 +128,6 @@ test.describe("900-test/selectOneList/SelectOneList.xhtml", () => {
     await expect(saturnRowFn).toContainClass("d-none");
     await expect(uranusRowFn).toContainClass("d-none");
     await expect(neptuneRowFn).toContainClass("d-none");
-    await expect(plutoRowFn).toContainClass("d-none");
     await expect(noEntriesRowFn).toContainClass("d-none");
 
     await searchFn.fill("Max");
@@ -145,7 +141,6 @@ test.describe("900-test/selectOneList/SelectOneList.xhtml", () => {
     await expect(saturnRowFn).toContainClass("d-none");
     await expect(uranusRowFn).toContainClass("d-none");
     await expect(neptuneRowFn).toContainClass("d-none");
-    await expect(plutoRowFn).toContainClass("d-none");
     await expect(noEntriesRowFn).not.toContainClass("d-none");
   });
 
@@ -206,7 +201,7 @@ test.describe("900-test/selectOneList/SelectOneList.xhtml", () => {
     await selectField.scrollIntoViewIfNeeded();
     await selectField.click();
     await expect(options).toBeVisible();
-    await expect(visibleResults).toHaveCount(9);
+    await expect(visibleResults).toHaveCount(8);
     await expect(filter).not.toContainClass("tobago-hide-placeholder");
 
     await filter.fill("E");
@@ -262,7 +257,6 @@ test.describe("900-test/selectOneList/SelectOneList.xhtml", () => {
     //test keyboard
     await page.keyboard.press("ArrowUp");
     await expect(options).toBeVisible();
-    await page.keyboard.press("ArrowUp");
     await page.keyboard.press("Enter");
     await expect(selectFieldValue).toHaveText("");
     await expect(options).not.toBeVisible();
