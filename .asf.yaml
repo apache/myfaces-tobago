@@ -14,6 +14,12 @@ github:
     rebase: true
   autolink_jira:
     - TOBAGO
+  # Copilot Code Review ruleset on the default branch (main).
+  # https://github.com/apache/infrastructure-asfyaml#copilot-code-review
+  copilot_code_review:
+    enabled: true
+    review_drafts: false # false skips drafts; first auto-review when the PR is marked ready
+    review_on_push: true # false does not re-review on later pushes; add Copilot by hand
   rulesets:
     - name: "Default Branch Protection"
       type: branch
