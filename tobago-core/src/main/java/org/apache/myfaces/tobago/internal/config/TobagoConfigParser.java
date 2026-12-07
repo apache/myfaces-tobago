@@ -88,7 +88,7 @@ public class TobagoConfigParser extends TobagoConfigEntityResolver {
   private static final int SANITIZER = 1807639849;
   private static final int SANITIZER_CLASS = -974266412;
   private static final int DECODE_LINE_FEED = -1764519240;
-  private static final int SORT_ACTION_LISTENER_CLASS = 2118606908;
+  private static final int SORT_ACTION_LISTENER = 2118606908;
   private static final int ENABLE_TOBAGO_EXCEPTION_HANDLER = 1967055403;
   private static final int SCRIPT = -907685685;
   private static final int STYLE = 109780401;
@@ -294,7 +294,7 @@ public class TobagoConfigParser extends TobagoConfigEntityResolver {
       case FALLBACK:
       case SANITIZER:
       case SANITIZER_CLASS:
-      case SORT_ACTION_LISTENER_CLASS:
+      case SORT_ACTION_LISTENER:
       case MIME_TYPES:
       case MIME_TYPE:
       case EXTENSION:
@@ -442,8 +442,10 @@ public class TobagoConfigParser extends TobagoConfigEntityResolver {
         properties = null;
         break;
 
-      case SORT_ACTION_LISTENER_CLASS:
-        tobagoConfig.setSortActionListenerClass(text);
+      case SORT_ACTION_LISTENER:
+        if (text != null && !text.isEmpty()) {
+          tobagoConfig.setSortActionListener(text);
+        }
         break;
 
       case DECODE_LINE_FEED:

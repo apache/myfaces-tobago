@@ -33,28 +33,36 @@ import org.slf4j.LoggerFactory;
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
 import java.lang.invoke.MethodHandles;
+import java.util.ArrayList;
+import java.util.List;
 
 public class CdiUtils {
 
   private static final Logger LOG = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
-  private static final String CDI_SERVLET_CONTEXT_BEAN_MANAGER_ATTRIBUTE =
-      "jakarta.enterprise.inject.spi.BeanManager";
+
+  private static final List<BeanHolder> BEAN_HOLDER_LIST = new ArrayList<>();
+
+  private static final String CDI_SERVLET_CONTEXT_BEAN_MANAGER_ATTRIBUTE = "jakarta.enterprise.inject.spi.BeanManager";
 
   private CdiUtils() {
   }
 
-  public static CreationalContext inject(BeanManager beanManager, Object instance)  {
-        AnnotatedType annoType = beanManager.createAnnotatedType(instance.getClass());
-        InjectionTarget target = beanManager.getInjectionTargetFactory(annoType).createInjectionTarget(null);
-        CreationalContext<?> creationalContext =  beanManager.createCreationalContext(null);
-        try {
-          target.inject(instance, creationalContext);
-        } catch (Exception e) {
-          release(creationalContext);
-          throw new FacesException(e);
-        }
-        return creationalContext;
+  public static void injectAndPostConstruct(ServletContext servletContext, Object instance) {
+    BeanManager beanManager = getBeanManager(servletContext);
+    if (beanManager == null) {
+      return;
     }
+    AnnotatedType annotatedType = beanManager.createAnnotatedType(instance.getClass());
+    InjectionTarget target = beanManager.getInjectionTargetFactory(annotatedType).createInjectionTarget(null);
+    CreationalContext<?> creationalContext = beanManager.createCreationalContext(null);
+    try {
+      target.inject(instance, creationalContext);
+      target.postConstruct(instance);
+      BEAN_HOLDER_LIST.add(new BeanHolder(instance, creationalContext, target));
+    } catch (Exception e) {
+      throw new FacesException(e);
+    }
+  }
 
   private static void release(CreationalContext<?> creationalContext) {
     try {
@@ -64,27 +72,26 @@ public class CdiUtils {
     }
   }
 
-  public static void postConstruct(BeanManager beanManager, Object instance) {
-        AnnotatedType annoType = beanManager.createAnnotatedType(instance.getClass());
-        InjectionTarget target = beanManager.getInjectionTargetFactory(annoType).createInjectionTarget(null);
-        target.postConstruct(instance);
+  public static void preDestroy(ServletContext servletContext) {
+    BeanManager beanManager = getBeanManager(servletContext);
+    if (beanManager == null) {
+      return;
     }
-
-    public static void preDestroy(BeanManager beanManager, Object instance, CreationalContext<?> creationMetaData) {
-        try {
-          AnnotatedType annoType = beanManager.createAnnotatedType(instance.getClass());
-          InjectionTarget target = beanManager.getInjectionTargetFactory(annoType).createInjectionTarget(null);
-          target.preDestroy(instance);
-        } catch (Exception e) {
-          LOG.warn("Exception while destroying instance", e);
-        } finally {
-          if (creationMetaData != null) {
-            release(creationMetaData);
-          }
-        }
+    for (BeanHolder beanHolder : BEAN_HOLDER_LIST) {
+      CreationalContext<?> creationalContext = beanHolder.creationalContext;
+      try {
+        InjectionTarget target = beanHolder.injectionTarget;
+        target.preDestroy(beanHolder.object);
+      } catch (Exception e) {
+        LOG.warn("Exception while destroying instance", e);
+      } finally {
+        release(creationalContext);
+      }
     }
+    BEAN_HOLDER_LIST.clear();
+  }
 
-  public static BeanManager getBeanManager(ServletContext servletContext) {
+  private static BeanManager getBeanManager(ServletContext servletContext) {
     if (servletContext == null) {
       return null;
     }
@@ -113,5 +120,8 @@ public class CdiUtils {
       }
     }
     return beanManager;
+  }
+
+  private record BeanHolder(Object object, CreationalContext<?> creationalContext, InjectionTarget injectionTarget) {
   }
 }

@@ -762,16 +762,18 @@ public abstract class AbstractUISheet extends AbstractUIData
   }
 
   protected void sort(final FacesContext facesContext, final SortActionEvent event) {
-    final SheetState sheetState = getSheetState(getFacesContext());
+    final SheetState sheetState = getSheetState(facesContext);
     if (sheetState.getToBeSortedLevel() > 0) {
       final MethodExpression expression = getSortActionListenerExpression();
       SortActionEvent currentEvent;
       if (event == null) {
-        SortedColumn sortedColumn = getSheetState(facesContext).getSortedColumnList().getFirst();
+        SortedColumn sortedColumn = sheetState.getSortedColumnList().getFirst();
         UIColumn column = null;
         if (sortedColumn != null) {
           String sortedColumnId = sortedColumn.getId();
-          column = (UIColumn) findComponent(sortedColumnId);
+          if (sortedColumnId != null) {
+            column = (UIColumn) findComponent(sortedColumnId);
+          }
         }
         currentEvent = new SortActionEvent(this, column);
       } else {

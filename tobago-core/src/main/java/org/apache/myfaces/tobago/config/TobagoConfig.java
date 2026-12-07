@@ -78,7 +78,6 @@ public class TobagoConfig {
   private Sanitizer sanitizer;
   private List<String> sortActionListenerClasses;
   private SortActionListener sortActionListener;
-  private Map<Object, CreationalContext<?>> creationalContextMap;
   private boolean decodeLineFeed;
   private Map<String, String> mimeTypes;
   private boolean enableTobagoExceptionHandler;
@@ -135,7 +134,6 @@ public class TobagoConfig {
     contentSecurityPolicy = new ContentSecurityPolicy(ContentSecurityPolicy.Mode.OFF.getValue());
     mimeTypes = new HashMap<>();
     enableTobagoExceptionHandler = true;
-    creationalContextMap = new HashMap<>();
     sortActionListenerClasses = new ArrayList<>();
 
     // internal
@@ -170,7 +168,7 @@ public class TobagoConfig {
     }
     supportedThemeNames = Collections.unmodifiableList(supportedThemeNames);
     availableThemes = Collections.unmodifiableMap(availableThemes);
-
+    sortActionListenerClasses = Collections.unmodifiableList(sortActionListenerClasses);
     contentSecurityPolicy.lock();
 
     mimeTypes = Collections.unmodifiableMap(mimeTypes);
@@ -429,24 +427,21 @@ public class TobagoConfig {
   }
 
   public void addSortActionListenerClass(String sortActionListenerClass) {
+    checkUnlocked();
     sortActionListenerClasses.add(sortActionListenerClass);
   }
 
   public void destroy(ServletContext servletContext) {
-    BeanManager beanManager = CdiUtils.getBeanManager(servletContext);
-    if (beanManager != null) {
-      for (Map.Entry<Object, CreationalContext<?>> entry : creationalContextMap.entrySet()) {
-        CdiUtils.preDestroy(beanManager, entry.getKey(), entry.getValue());
-      }
-    }
+    CdiUtils.preDestroy(servletContext);
   }
 
   private SortActionListener buildSortActionListener(ServletContext servletContext) {
     SortActionListener current = new DefaultSortActionListener();
-    BeanManager beanManager = CdiUtils.getBeanManager(servletContext);
     try {
       for (String implClassName : sortActionListenerClasses) {
-        Class<?> clazz = Class.forName(implClassName, false, Thread.currentThread().getContextClassLoader());
+        Class<?> clazz = Class.forName(implClassName, false,
+            Thread.currentThread().getContextClassLoader()!=null
+                ? Thread.currentThread().getContextClassLoader() : TobagoConfig.class.getClassLoader());
         if (!SortActionListener.class.isAssignableFrom(clazz)) {
           throw new IllegalArgumentException("Class " + implClassName + " is not implementing "
               + SortActionListener.class.getName());
@@ -459,24 +454,13 @@ public class TobagoConfig {
 
         // create new decorator wrapping current
         current = implClass.getConstructor(SortActionListener.class).newInstance(current);
-        if (beanManager != null) {
-          CreationalContext objectInfo = null;
-          try {
-            objectInfo = CdiUtils.inject(beanManager, current);
-            CdiUtils.postConstruct(beanManager, current);
-            creationalContextMap.put(current, objectInfo);
-          } catch (Exception e) {
-            CdiUtils.preDestroy(beanManager, current, objectInfo);
-            destroy(servletContext);
-            throw new FacesException(e);
-          }
-        }
+        CdiUtils.injectAndPostConstruct(servletContext, current);
       }
     } catch (IllegalArgumentException i) {
       destroy(servletContext);
       throw i;
     } catch (InstantiationException | IllegalAccessException | InvocationTargetException
-             | NoSuchMethodException| ClassNotFoundException c) {
+             | NoSuchMethodException | ClassNotFoundException c) {
       destroy(servletContext);
       throw new FacesException(c);
     }

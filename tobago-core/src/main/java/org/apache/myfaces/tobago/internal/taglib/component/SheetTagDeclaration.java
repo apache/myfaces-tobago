@@ -279,6 +279,10 @@ public interface SheetTagDeclaration
    * The method will receive a {@link org.apache.myfaces.tobago.event.SortActionEvent}.
    * The method should sort according to the sortColumnId and direction getting from
    * the sheet's {@link org.apache.myfaces.tobago.model.SheetState} object.
+   * An application-wide listener is used for the default sort method in
+   * {@link org.apache.myfaces.tobago.event.DefaultSortActionListener}.
+   * To override the application-wide listener please look at
+   * {@link org.apache.myfaces.tobago.event.SortActionListener}.
    */
   @TagAttribute
   @UIComponentTagAttribute(

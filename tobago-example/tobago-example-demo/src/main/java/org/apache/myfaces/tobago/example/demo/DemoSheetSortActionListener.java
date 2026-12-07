@@ -23,13 +23,20 @@ import jakarta.faces.FacesWrapper;
 
 import org.apache.myfaces.tobago.event.SortActionEvent;
 import org.apache.myfaces.tobago.event.SortActionListener;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.lang.invoke.MethodHandles;
 
 public class DemoSheetSortActionListener implements SortActionListener, FacesWrapper<SortActionListener> {
+
+  private static final Logger LOG = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   private SortActionListener wrapped;
 
   public DemoSheetSortActionListener(SortActionListener wrapped) {
     this.wrapped = wrapped;
+    LOG.info("Init: {}", this.getClass().getName());
   }
 
   @Override
@@ -39,6 +46,7 @@ public class DemoSheetSortActionListener implements SortActionListener, FacesWra
 
   @Override
   public void processSort(final SortActionEvent event) {
+    LOG.info("Sorting event: {}", event);
     wrapped.processSort(event);
   }
 }

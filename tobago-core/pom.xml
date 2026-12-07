@@ -197,8 +197,8 @@
     </dependency>
     <dependency>
       <groupId>org.apache.openwebbeans</groupId>
-      <artifactId>openwebbeans-junit5</artifactId>
-      <version>4.0.3</version>
+      <artifactId>openwebbeans-se</artifactId>
+      <version>${openwebbeans.version}</version>
       <scope>test</scope>
     </dependency>
   </dependencies>

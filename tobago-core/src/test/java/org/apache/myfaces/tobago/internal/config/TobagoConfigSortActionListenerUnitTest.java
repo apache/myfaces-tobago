@@ -25,18 +25,66 @@ import jakarta.enterprise.inject.se.SeContainerInitializer;
 import org.apache.myfaces.tobago.config.TobagoConfig;
 import org.apache.myfaces.tobago.event.DefaultSortActionListener;
 import org.apache.myfaces.tobago.event.SortActionListener;
+import org.apache.myfaces.tobago.exception.TobagoConfigurationException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class TobagoConfigSortActionListenerUnitTest extends AbstractTobagoTestBase {
 
   @Test
-  public void testSortActinListener() {
+  public void testDefaultSortActionListener() {
 
-    final TobagoConfig config = new TobagoConfig(getRequest().getServletContext(), "tobago-config-merge-0.xml");
+    final TobagoConfig config = new TobagoConfig(getRequest().getServletContext(),
+        "tobago-config-merge-0.xml");
     SortActionListener sortActionListener = config.getSortActionListener();
     Assertions.assertNotNull(sortActionListener);
     Assertions.assertEquals(DefaultSortActionListener.class.getName(), sortActionListener.getClass().getName());
+  }
+
+  @Test
+  public void testSortActionListenerNoFacesWrapper() {
+    TobagoConfigurationException exception = Assertions.assertThrows(TobagoConfigurationException.class,
+        () -> new TobagoConfig(getRequest().getServletContext(),
+            "tobago-config-sortActionListener-no-faces-wrapper.xml"));
+    Assertions.assertNotNull(exception);
+    Assertions.assertEquals("Class org.apache.myfaces.tobago.internal.config."
+            + "TestSortActionListenerNoFacesWrapper is not implementing jakarta.faces.FacesWrapper",
+        exception.getCause().getMessage());
+  }
+
+  @Test
+  public void testSortActionListenerNoConstructor() {
+    TobagoConfigurationException exception = Assertions.assertThrows(TobagoConfigurationException.class,
+        () -> new TobagoConfig(getRequest().getServletContext(),
+            "tobago-config-sortActionListener-no-constructor.xml"));
+    Assertions.assertNotNull(exception);
+    Assertions.assertEquals("java.lang.NoSuchMethodException: "
+            + "org.apache.myfaces.tobago.internal.config.TestSortActionListenerNoConstructor"
+            + ".<init>(org.apache.myfaces.tobago.event.SortActionListener)",
+        exception.getCause().getMessage());
+  }
+
+  @Test
+  public void testSortActionListenerWrongClass() {
+    TobagoConfigurationException exception = Assertions.assertThrows(TobagoConfigurationException.class,
+        () -> new TobagoConfig(getRequest().getServletContext(),
+            "tobago-config-sortActionListener-wrong-class.xml"));
+    Assertions.assertNotNull(exception);
+    Assertions.assertEquals("java.lang.ClassNotFoundException: "
+            + "org.apache.myfaces.tobago.internal.config.TestSortActionListener",
+        exception.getCause().getMessage());
+  }
+
+  @Test
+  public void testSortActionListenerWrongInterface() {
+    TobagoConfigurationException exception = Assertions.assertThrows(TobagoConfigurationException.class,
+        () -> new TobagoConfig(getRequest().getServletContext(),
+            "tobago-config-sortActionListener-no-interface.xml"));
+    Assertions.assertNotNull(exception);
+    Assertions.assertEquals("Class org.apache.myfaces.tobago.internal.config."
+            + "TestSortActionListenerNoSortActionListener is not implementing "
+            + "org.apache.myfaces.tobago.event.SortActionListener",
+        exception.getCause().getMessage());
   }
 
   @Test
