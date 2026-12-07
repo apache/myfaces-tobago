@@ -475,8 +475,8 @@ public class TobagoConfig {
     } catch (IllegalArgumentException i) {
       destroy(servletContext);
       throw i;
-    } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
-             NoSuchMethodException| ClassNotFoundException c) {
+    } catch (InstantiationException | IllegalAccessException | InvocationTargetException
+             | NoSuchMethodException| ClassNotFoundException c) {
       destroy(servletContext);
       throw new FacesException(c);
     }

@@ -30,8 +30,8 @@ public class TestSortActionListener0 implements SortActionListener, FacesWrapper
 
   private final SortActionListener sortActionListener;
 
-  boolean destroyed = false;
-  boolean initialized = false;
+  private boolean destroyed;
+  private boolean initialized;
 
   public TestSortActionListener0(SortActionListener sortActionListener) {
     this.sortActionListener = sortActionListener;

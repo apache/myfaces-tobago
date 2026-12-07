@@ -59,7 +59,8 @@ import jakarta.faces.event.FacesListener;
  * <pre>{@code
  * <tobago-config xmlns="http://myfaces.apache.org/tobago/tobago-config"
  *                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
- *                xsi:schemaLocation="http://myfaces.apache.org/tobago/tobago-config http://myfaces.apache.org/tobago/tobago-config-6.14.xsd"
+ *                xsi:schemaLocation="http://myfaces.apache.org/tobago/tobago-config
+ *                http://myfaces.apache.org/tobago/tobago-config-6.14.xsd"
  *                version="6.14">
  *   <sort-action-listener>example.MySortActionListener</sort-action-listener>
  * </tobago-config>
