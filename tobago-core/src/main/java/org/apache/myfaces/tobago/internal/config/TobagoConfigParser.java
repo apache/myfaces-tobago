@@ -88,6 +88,7 @@ public class TobagoConfigParser extends TobagoConfigEntityResolver {
   private static final int SANITIZER = 1807639849;
   private static final int SANITIZER_CLASS = -974266412;
   private static final int DECODE_LINE_FEED = -1764519240;
+  private static final int SORT_ACTION_LISTENER_CLASS = 2118606908;
   private static final int ENABLE_TOBAGO_EXCEPTION_HANDLER = 1967055403;
   private static final int SCRIPT = -907685685;
   private static final int STYLE = 109780401;
@@ -293,6 +294,7 @@ public class TobagoConfigParser extends TobagoConfigEntityResolver {
       case FALLBACK:
       case SANITIZER:
       case SANITIZER_CLASS:
+      case SORT_ACTION_LISTENER_CLASS:
       case MIME_TYPES:
       case MIME_TYPE:
       case EXTENSION:
@@ -440,6 +442,10 @@ public class TobagoConfigParser extends TobagoConfigEntityResolver {
         properties = null;
         break;
 
+      case SORT_ACTION_LISTENER_CLASS:
+        tobagoConfig.setSortActionListenerClass(text);
+        break;
+
       case DECODE_LINE_FEED:
         tobagoConfig.setDecodeLineFeed(Boolean.parseBoolean(text));
         break;
@@ -515,7 +521,9 @@ public class TobagoConfigParser extends TobagoConfigEntityResolver {
 
     final SchemaFactory schemaFactory = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
     final Schema schema;
-    if ("5.1".equals(version.getVersion())) {
+    if ("6.14".equals(version.getVersion())) {
+      schema = schemaFactory.newSchema(getClass().getResource(TOBAGO_CONFIG_XSD_6_14));
+    } else if ("5.1".equals(version.getVersion())) {
       schema = schemaFactory.newSchema(getClass().getResource(TOBAGO_CONFIG_XSD_5_1));
     } else if ("5.0".equals(version.getVersion())) {
       schema = schemaFactory.newSchema(getClass().getResource(TOBAGO_CONFIG_XSD_5_0));

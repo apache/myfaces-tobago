@@ -21,7 +21,10 @@ package org.apache.myfaces.tobago.config;
 
 import org.apache.myfaces.tobago.context.Theme;
 import org.apache.myfaces.tobago.context.ThemeImpl;
+import org.apache.myfaces.tobago.event.DefaultSortActionListener;
+import org.apache.myfaces.tobago.event.SortActionListener;
 import org.apache.myfaces.tobago.exception.TobagoConfigurationException;
+import org.apache.myfaces.tobago.internal.config.CdiUtils;
 import org.apache.myfaces.tobago.internal.config.ContentSecurityPolicy;
 import org.apache.myfaces.tobago.internal.config.SecurityAnnotation;
 import org.apache.myfaces.tobago.internal.config.TobagoConfigFragment;
@@ -32,18 +35,25 @@ import org.apache.myfaces.tobago.sanitizer.Sanitizer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import jakarta.enterprise.context.spi.CreationalContext;
+import jakarta.enterprise.inject.spi.BeanManager;
 import jakarta.faces.application.Application;
 import jakarta.faces.context.FacesContext;
+import jakarta.faces.FacesException;
+import jakarta.faces.FacesWrapper;
 import jakarta.servlet.ServletContext;
 
 import java.lang.invoke.MethodHandles;
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class TobagoConfig {
 
@@ -66,6 +76,9 @@ public class TobagoConfig {
   private boolean setNosniffHeader;
   private Map<String, String> defaultValidatorInfo;
   private Sanitizer sanitizer;
+  private List<String> sortActionListenerClasses;
+  private SortActionListener sortActionListener;
+  private Map<Object, CreationalContext<?>> creationalContextMap;
   private boolean decodeLineFeed;
   private Map<String, String> mimeTypes;
   private boolean enableTobagoExceptionHandler;
@@ -98,6 +111,10 @@ public class TobagoConfig {
     return tobagoConfig;
   }
 
+  public static Optional<TobagoConfig> getOptionalInstance(ServletContext servletContext) {
+    return Optional.ofNullable((TobagoConfig) servletContext.getAttribute(TOBAGO_CONFIG));
+  }
+
   /**
    * @param servletContext From the container. If null, the WEB-INF/tobago-config.xml will be ignored.
    * @param alternative    Alternative tobago-config-files, only needed for testing.
@@ -118,6 +135,8 @@ public class TobagoConfig {
     contentSecurityPolicy = new ContentSecurityPolicy(ContentSecurityPolicy.Mode.OFF.getValue());
     mimeTypes = new HashMap<>();
     enableTobagoExceptionHandler = true;
+    creationalContextMap = new HashMap<>();
+    sortActionListenerClasses = new ArrayList<>();
 
     // internal
     final List<TobagoConfigFragment> fragments = new ArrayList<>();
@@ -127,6 +146,7 @@ public class TobagoConfig {
       TobagoConfigSorter.sort(fragments);
       TobagoConfigMerger.merge(fragments, this);
       initDefaultValidatorInfo();
+      sortActionListener = buildSortActionListener(servletContext);
       lock();
 //todo?        servletContext.setAttribute(TobagoConfig.TOBAGO_CONFIG, this);
       if (LOG.isInfoEnabled()) {
@@ -336,6 +356,10 @@ public class TobagoConfig {
     return mimeTypes;
   }
 
+  public SortActionListener getSortActionListener() {
+    return sortActionListener;
+  }
+
   private void initDefaultValidatorInfo() {
     if (defaultValidatorInfo != null) {
       checkUnlocked();
@@ -362,10 +386,7 @@ public class TobagoConfig {
     final StringBuilder builder = new StringBuilder();
     builder.append("TobagoConfigImpl{");
     builder.append("\nsupportedThemes=[");
-    for (final Theme supportedTheme : supportedThemes) {
-      builder.append(supportedTheme.getName());
-      builder.append(", ");
-    }
+    builder.append(supportedThemes.stream().map(Theme::getName).collect(Collectors.joining(", ")));
     builder.append("], \ndefaultTheme=");
     builder.append(defaultTheme != null ? defaultTheme.getName() : null);
     builder.append(", \navailableThemes=");
@@ -400,7 +421,65 @@ public class TobagoConfig {
     builder.append(mimeTypes);
     builder.append(", \nenableTobagoExceptionHandler=");
     builder.append(enableTobagoExceptionHandler);
+    builder.append(", \nsortActionListener=[");
+    builder.append(String.join(", ", sortActionListenerClasses));
+    builder.append("]\n");
     builder.append('}');
     return builder.toString();
+  }
+
+  public void addSortActionListenerClass(String sortActionListenerClass) {
+    sortActionListenerClasses.add(sortActionListenerClass);
+  }
+
+  public void destroy(ServletContext servletContext) {
+    BeanManager beanManager = CdiUtils.getBeanManager(servletContext);
+    if (beanManager != null) {
+      for (Map.Entry<Object, CreationalContext<?>> entry : creationalContextMap.entrySet()) {
+        CdiUtils.preDestroy(beanManager, entry.getKey(), entry.getValue());
+      }
+    }
+  }
+
+  private SortActionListener buildSortActionListener(ServletContext servletContext) {
+    SortActionListener current = new DefaultSortActionListener();
+    BeanManager beanManager = CdiUtils.getBeanManager(servletContext);
+    try {
+      for (String implClassName : sortActionListenerClasses) {
+        Class<?> clazz = Class.forName(implClassName, false, Thread.currentThread().getContextClassLoader());
+        if (!SortActionListener.class.isAssignableFrom(clazz)) {
+          throw new IllegalArgumentException("Class " + implClassName + " is not implementing "
+              + SortActionListener.class.getName());
+        }
+        if (!FacesWrapper.class.isAssignableFrom(clazz)) {
+          throw new IllegalArgumentException("Class " + implClassName + " is not implementing "
+              + FacesWrapper.class.getName());
+        }
+        Class<? extends SortActionListener> implClass = clazz.asSubclass(SortActionListener.class);
+
+        // create new decorator wrapping current
+        current = implClass.getConstructor(SortActionListener.class).newInstance(current);
+        if (beanManager != null) {
+          CreationalContext objectInfo = null;
+          try {
+            objectInfo = CdiUtils.inject(beanManager, current);
+            CdiUtils.postConstruct(beanManager, current);
+            creationalContextMap.put(current, objectInfo);
+          } catch (Exception e) {
+            CdiUtils.preDestroy(beanManager, current, objectInfo);
+            destroy(servletContext);
+            throw new FacesException(e);
+          }
+        }
+      }
+    } catch (IllegalArgumentException i) {
+      destroy(servletContext);
+      throw i;
+    } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
+             NoSuchMethodException| ClassNotFoundException c) {
+      destroy(servletContext);
+      throw new FacesException(c);
+    }
+    return current;
   }
 }

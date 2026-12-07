@@ -196,6 +196,9 @@ public abstract class AbstractUIData extends jakarta.faces.component.UIData impl
 
   @Override
   public UIComponent findComponent(final String searchId) {
+    if (searchId == null) {
+      return null;
+    }
     return super.findComponent(stripRowIndex(searchId));
   }
 
