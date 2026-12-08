@@ -60,9 +60,9 @@ public class TobagoConfigMerger {
     sanitizerProperties.setProperty("safelist", "relaxed");
 
     for (TobagoConfigFragment fragment : fragments) {
-      String sortActionListenerClass = fragment.getSortActionListener();
-      if (sortActionListenerClass != null) {
-        tobagoConfig.addSortActionListenerClass(sortActionListenerClass);
+      String sortActionListenerClassName = fragment.getSortActionListenerClassName();
+      if (sortActionListenerClassName != null) {
+        tobagoConfig.addSortActionListenerClassName(sortActionListenerClassName);
       }
       // default theme
       final String defaultTheme = fragment.getDefaultThemeName();

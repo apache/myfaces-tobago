@@ -47,7 +47,7 @@ public class TobagoConfigFragment {
   private final List<ThemeImpl> themeDefinitions;
   private URL url;
   private String sanitizerClass;
-  private String sortActionListener;
+  private String sortActionListenerClassName;
   private Boolean decodeLineFeed;
   private Properties sanitizerProperties;
   private final Map<String, String> mimeTypes;
@@ -189,12 +189,12 @@ public class TobagoConfigFragment {
     this.sanitizerClass = sanitizerClass;
   }
 
-  public String getSortActionListener() {
-    return sortActionListener;
+  public String getSortActionListenerClassName() {
+    return sortActionListenerClassName;
   }
 
-  public void setSortActionListener(final String sortActionListener) {
-    this.sortActionListener = sortActionListener;
+  public void setSortActionListenerClassName(final String sortActionListenerClassName) {
+    this.sortActionListenerClassName = sortActionListenerClassName;
   }
 
   public Properties getSanitizerProperties() {

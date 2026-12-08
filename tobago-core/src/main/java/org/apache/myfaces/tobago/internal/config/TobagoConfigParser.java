@@ -443,8 +443,8 @@ public class TobagoConfigParser extends TobagoConfigEntityResolver {
         break;
 
       case SORT_ACTION_LISTENER:
-        if (text != null && !text.isEmpty()) {
-          tobagoConfig.setSortActionListener(text);
+        if (!text.isEmpty()) {
+          tobagoConfig.setSortActionListenerClassName(text);
         }
         break;
 

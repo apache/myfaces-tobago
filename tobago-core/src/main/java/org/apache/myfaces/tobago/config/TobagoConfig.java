@@ -74,7 +74,7 @@ public class TobagoConfig {
   private boolean setNosniffHeader;
   private Map<String, String> defaultValidatorInfo;
   private Sanitizer sanitizer;
-  private List<String> sortActionListenerClasses;
+  private List<String> sortActionListenerClassNames;
   private SortActionListener sortActionListener;
   private boolean decodeLineFeed;
   private Map<String, String> mimeTypes;
@@ -132,7 +132,7 @@ public class TobagoConfig {
     contentSecurityPolicy = new ContentSecurityPolicy(ContentSecurityPolicy.Mode.OFF.getValue());
     mimeTypes = new HashMap<>();
     enableTobagoExceptionHandler = true;
-    sortActionListenerClasses = new ArrayList<>();
+    sortActionListenerClassNames = new ArrayList<>();
 
     // internal
     final List<TobagoConfigFragment> fragments = new ArrayList<>();
@@ -166,7 +166,7 @@ public class TobagoConfig {
     }
     supportedThemeNames = Collections.unmodifiableList(supportedThemeNames);
     availableThemes = Collections.unmodifiableMap(availableThemes);
-    sortActionListenerClasses = Collections.unmodifiableList(sortActionListenerClasses);
+    sortActionListenerClassNames = Collections.unmodifiableList(sortActionListenerClassNames);
     contentSecurityPolicy.lock();
 
     mimeTypes = Collections.unmodifiableMap(mimeTypes);
@@ -417,16 +417,16 @@ public class TobagoConfig {
     builder.append(mimeTypes);
     builder.append(", \nenableTobagoExceptionHandler=");
     builder.append(enableTobagoExceptionHandler);
-    builder.append(", \nsortActionListener=[");
-    builder.append(String.join(", ", sortActionListenerClasses));
+    builder.append(", \nsortActionListenerClassNames=[");
+    builder.append(String.join(", ", sortActionListenerClassNames));
     builder.append("]\n");
     builder.append('}');
     return builder.toString();
   }
 
-  public void addSortActionListenerClass(String sortActionListenerClass) {
+  public void addSortActionListenerClassName(String sortActionListenerClassName) {
     checkUnlocked();
-    sortActionListenerClasses.add(sortActionListenerClass);
+    sortActionListenerClassNames.add(sortActionListenerClassName);
   }
 
   public void destroy(ServletContext servletContext) {
@@ -436,7 +436,7 @@ public class TobagoConfig {
   private SortActionListener buildSortActionListener(ServletContext servletContext) {
     SortActionListener current = new DefaultSortActionListener();
     try {
-      for (String implClassName : sortActionListenerClasses) {
+      for (String implClassName : sortActionListenerClassNames) {
         Class<?> clazz = Class.forName(implClassName, false,
             Thread.currentThread().getContextClassLoader()!=null
                 ? Thread.currentThread().getContextClassLoader() : TobagoConfig.class.getClassLoader());
