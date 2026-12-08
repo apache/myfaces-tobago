@@ -20,8 +20,8 @@
 <tobago-config
     xmlns="http://myfaces.apache.org/tobago/tobago-config"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://myfaces.apache.org/tobago/tobago-config http://myfaces.apache.org/tobago/tobago-config-5.1.xsd"
-    version="5.1">
+    xsi:schemaLocation="http://myfaces.apache.org/tobago/tobago-config http://myfaces.apache.org/tobago/tobago-config-6.14.xsd"
+    version="6.14">
 
   <name>demo</name>
 
@@ -89,5 +89,5 @@
 
   <!-- true is the default -->
   <!--<decode-line-feed>false</decode-line-feed>-->
-
+<sort-action-listener>org.apache.myfaces.tobago.example.demo.DemoSheetSortActionListener</sort-action-listener>
 </tobago-config>

@@ -214,4 +214,13 @@ public class TobagoConfigParserUnitTest {
     Assertions.assertTrue(fragment.getThemeSession());
   }
 
+  @Test
+  public void testSortActionListener() throws Exception {
+    final URL url = getClass().getClassLoader().getResource("tobago-config-6.14.xml");
+    final TobagoConfigParser parser = new TobagoConfigParser();
+    final TobagoConfigFragment fragment = parser.parse(url);
+    Assertions.assertNotNull(fragment.getSortActionListenerClassName());
+    Assertions.assertEquals(TestSortActionListener0.class.getName(), fragment.getSortActionListenerClassName());
+  }
+
 }

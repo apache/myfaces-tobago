@@ -44,6 +44,7 @@ import jakarta.faces.event.PhaseId;
 import jakarta.faces.event.PreRenderComponentEvent;
 import org.apache.myfaces.tobago.component.Attributes;
 import org.apache.myfaces.tobago.component.Visual;
+import org.apache.myfaces.tobago.config.TobagoConfig;
 import org.apache.myfaces.tobago.event.PageActionEvent;
 import org.apache.myfaces.tobago.event.SheetAction;
 import org.apache.myfaces.tobago.event.SheetRowSelectionChangeEvent;
@@ -54,7 +55,6 @@ import org.apache.myfaces.tobago.event.SortActionEvent;
 import org.apache.myfaces.tobago.event.SortActionSource;
 import org.apache.myfaces.tobago.internal.layout.Grid;
 import org.apache.myfaces.tobago.internal.layout.OriginCell;
-import org.apache.myfaces.tobago.internal.util.SortingUtils;
 import org.apache.myfaces.tobago.layout.Measure;
 import org.apache.myfaces.tobago.layout.MeasureList;
 import org.apache.myfaces.tobago.layout.PaginatorMode;
@@ -63,6 +63,7 @@ import org.apache.myfaces.tobago.model.ExpandedState;
 import org.apache.myfaces.tobago.model.ScrollPosition;
 import org.apache.myfaces.tobago.model.SelectedState;
 import org.apache.myfaces.tobago.model.SheetState;
+import org.apache.myfaces.tobago.model.SortedColumn;
 import org.apache.myfaces.tobago.util.ComponentUtils;
 import org.apache.myfaces.tobago.util.SearchOnce;
 import org.slf4j.Logger;
@@ -761,22 +762,31 @@ public abstract class AbstractUISheet extends AbstractUIData
   }
 
   protected void sort(final FacesContext facesContext, final SortActionEvent event) {
-    final SheetState sheetState = getSheetState(getFacesContext());
+    final SheetState sheetState = getSheetState(facesContext);
     if (sheetState.getToBeSortedLevel() > 0) {
       final MethodExpression expression = getSortActionListenerExpression();
+      SortActionEvent currentEvent;
+      if (event == null) {
+        SortedColumn sortedColumn = sheetState.getSortedColumnList().getFirst();
+        UIColumn column = null;
+        if (sortedColumn != null) {
+          String sortedColumnId = sortedColumn.getId();
+          if (sortedColumnId != null) {
+            column = (UIColumn) findComponent(sortedColumnId);
+          }
+        }
+        currentEvent = new SortActionEvent(this, column);
+      } else {
+        currentEvent = event;
+      }
       if (expression != null) {
         try {
-          expression.invoke(facesContext.getELContext(),
-              new Object[]{
-                  event != null
-                      ? event
-                      : new SortActionEvent(this,
-                          (UIColumn) findComponent(getSheetState(facesContext).getSortedColumnId()))});
+          expression.invoke(facesContext.getELContext(), new Object[]{currentEvent});
         } catch (final Exception e) {
           LOG.warn("Sorting not possible!", e);
         }
       } else {
-        SortingUtils.sort(this, null);
+        TobagoConfig.getInstance(facesContext).getSortActionListener().processSort(currentEvent);
       }
       sheetState.sorted();
     }

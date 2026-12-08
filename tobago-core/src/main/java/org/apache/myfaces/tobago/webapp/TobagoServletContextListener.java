@@ -19,6 +19,7 @@
 
 package org.apache.myfaces.tobago.webapp;
 
+import org.apache.myfaces.tobago.config.TobagoConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -43,5 +44,7 @@ public class TobagoServletContextListener implements ServletContextListener {
     if (LOG.isInfoEnabled()) {
       LOG.info("*** contextDestroyed ***");
     }
+    TobagoConfig.getOptionalInstance(event.getServletContext())
+        .ifPresent(tobagoConfig -> tobagoConfig.destroy(event.getServletContext()));
   }
 }
