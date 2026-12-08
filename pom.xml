@@ -55,7 +55,7 @@
     <jetty.version>12.1.15</jetty.version>
     <tomcat.version>11.0.18</tomcat.version>
     <jackson.version>2.21.0</jackson.version>
-    <openwebbeans.version>4.0.3</openwebbeans.version>
+    <openwebbeans.version>4.1.1</openwebbeans.version>
   </properties>
 
   <issueManagement>
