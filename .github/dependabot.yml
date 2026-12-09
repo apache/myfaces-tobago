@@ -100,6 +100,9 @@ updates:
       - dependency-name: "org.apache.tomcat:tomcat-jasper-el"
         versions:
           - ">= 11.0.0"
+      - dependency-name: "org.apache.openwebbeans:openwebbeans-se"
+        versions:
+          - ">= 4.1.0" # OpenWebBeans 4.0.x is CDI 4.0 which is part of Jakarta EE 10
   - package-ecosystem: "maven"
     directory: "/"
     target-branch: "tobago-4.x"
