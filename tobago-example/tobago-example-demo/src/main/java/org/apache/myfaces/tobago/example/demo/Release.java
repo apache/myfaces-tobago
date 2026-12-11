@@ -195,7 +195,8 @@ public enum Release {
   v6_12_1("12357518"),
   v6_12_2("12357534"),
   v6_13_0("12357566"),
-  v6_14_0("12357828", true);
+  v6_14_0("12357828", true),
+  v6_14_1("12357951", false, true);
 
   private final String jira;
   private final String version;
