@@ -40,7 +40,6 @@ import jakarta.faces.event.PreRenderViewEvent;
 import jakarta.faces.view.ViewDeclarationLanguage;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
@@ -113,9 +112,15 @@ public class TobagoExceptionHandler extends ExceptionHandlerWrapper {
                 new FacesMessage(FacesMessage.SEVERITY_WARN,
                     "The view has been expired!",
                     "Please check the given data or try to start from the beginning."));
-            nav.handleNavigation(facesContext, null, viewExpiredException.getViewId());
+            //  nav.handleNavigation(facesContext, null, viewExpiredException.getViewId());
+            // The view id comes from the request URL. Never use it as an outcome as it is: an outcome can
+            // hold a query string with "faces-redirect" and parameters, which the NavigationHandler handles
+            // (MyFaces evaluates "#{...}" in these parameters). Use it only when it names an existing view.
+            final String expiredViewId = viewExpiredException.getViewId();
+            nav.handleNavigation(facesContext, null,
+                isExistingAndValidView(facesContext, expiredViewId) ? expiredViewId : "/tobago/error.xhtml");
             facesContext.renderResponse();
-            LOG.debug("Handling ViewExpiredException on viewId: {}", viewExpiredException.getViewId());
+            LOG.debug("Handling ViewExpiredException on viewId: {}", expiredViewId);
           } finally {
             iterator.remove();
           }
@@ -188,6 +193,20 @@ public class TobagoExceptionHandler extends ExceptionHandlerWrapper {
     while (exceptionQueuedEvents.hasNext()) {
       exceptionQueuedEvents.next();
       exceptionQueuedEvents.remove();
+    }
+  }
+
+  private boolean isExistingAndValidView(final FacesContext facesContext, final String viewId) {
+    if (viewId == null || viewId.contains("?") || viewId.contains("#")) {
+      return false;
+    }
+    try {
+      final ViewDeclarationLanguage vdl =
+          facesContext.getApplication().getViewHandler().getViewDeclarationLanguage(facesContext, viewId);
+      return vdl != null && vdl.viewExists(facesContext, viewId);
+    } catch (final RuntimeException e) {
+      LOG.debug("Not a valid viewId: '{}'", viewId, e);
+      return false;
     }
   }
 
