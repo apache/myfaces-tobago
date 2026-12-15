@@ -77,28 +77,28 @@
   --bs-danger-rgb: 211, 0, 64;
   --bs-light-rgb: 247, 247, 247;
   --bs-dark-rgb: 50, 50, 50;
-  --bs-primary-text-emphasis: rgb(9.6, 34.8, 13.6);
+  --bs-primary-text-emphasis: rgb(3.7647058824%, 13.6470588235%, 5.3333333333%);
   --bs-secondary-text-emphasis: #565656;
-  --bs-success-text-emphasis: rgb(11.6, 65.2, 20);
-  --bs-info-text-emphasis: rgb(36.4, 76.8, 88.8);
-  --bs-warning-text-emphasis: rgb(96, 69.2, 31.2);
-  --bs-danger-text-emphasis: rgb(84.4, 0, 25.6);
+  --bs-success-text-emphasis: rgb(4.5490196078%, 25.568627451%, 7.8431372549%);
+  --bs-info-text-emphasis: rgb(14.2745098039%, 30.1176470588%, 34.8235294118%);
+  --bs-warning-text-emphasis: rgb(37.6470588235%, 27.137254902%, 12.2352941176%);
+  --bs-danger-text-emphasis: rgb(33.0980392157%, 0%, 10.0392156863%);
   --bs-light-text-emphasis: #55595c;
   --bs-dark-text-emphasis: #55595c;
-  --bs-primary-bg-subtle: rgb(208.8, 221.4, 210.8);
+  --bs-primary-bg-subtle: rgb(81.8823529412%, 86.8235294118%, 82.6666666667%);
   --bs-secondary-bg-subtle: #f7f7f7;
-  --bs-success-bg-subtle: rgb(209.8, 236.6, 214);
-  --bs-info-bg-subtle: rgb(222.2, 242.4, 248.4);
-  --bs-warning-bg-subtle: rgb(252, 238.6, 219.6);
-  --bs-danger-bg-subtle: rgb(246.2, 204, 216.8);
+  --bs-success-bg-subtle: rgb(82.2745098039%, 92.7843137255%, 83.9215686275%);
+  --bs-info-bg-subtle: rgb(87.137254902%, 95.0588235294%, 97.4117647059%);
+  --bs-warning-bg-subtle: rgb(98.8235294118%, 93.568627451%, 86.1176470588%);
+  --bs-danger-bg-subtle: rgb(96.5490196078%, 80%, 85.0196078431%);
   --bs-light-bg-subtle: #fbfbfb;
   --bs-dark-bg-subtle: #ced4da;
-  --bs-primary-border-subtle: rgb(162.6, 187.8, 166.6);
+  --bs-primary-border-subtle: rgb(63.7647058824%, 73.6470588235%, 65.3333333333%);
   --bs-secondary-border-subtle: #efefef;
-  --bs-success-border-subtle: rgb(164.6, 218.2, 173);
-  --bs-info-border-subtle: rgb(189.4, 229.8, 241.8);
-  --bs-warning-border-subtle: rgb(249, 222.2, 184.2);
-  --bs-danger-border-subtle: rgb(237.4, 153, 178.6);
+  --bs-success-border-subtle: rgb(64.5490196078%, 85.568627451%, 67.8431372549%);
+  --bs-info-border-subtle: rgb(74.2745098039%, 90.1176470588%, 94.8235294118%);
+  --bs-warning-border-subtle: rgb(97.6470588235%, 87.137254902%, 72.2352941176%);
+  --bs-danger-border-subtle: rgb(93.0980392157%, 60%, 70.0392156863%);
   --bs-light-border-subtle: #e3e4e5;
   --bs-dark-border-subtle: #acacac;
   --bs-white-rgb: 255, 255, 255;
@@ -134,7 +134,7 @@
   --bs-link-hover-decoration: none;
   --bs-code-color: #d63384;
   --bs-highlight-color: #212529;
-  --bs-highlight-bg: rgb(255, 242.6, 205.4);
+  --bs-highlight-bg: rgb(100%, 95.137254902%, 80.5490196078%);
   --bs-border-width: 1px;
   --bs-border-style: solid;
   --bs-border-color: #d7d7d7;
@@ -173,46 +173,46 @@
   --bs-secondary-bg-rgb: 50, 50, 50;
   --bs-tertiary-color: rgba(215, 215, 215, 0.5);
   --bs-tertiary-color-rgb: 215, 215, 215;
-  --bs-tertiary-bg: rgb(41.5, 43.5, 45.5);
+  --bs-tertiary-bg: rgb(16.2745098039%, 17.0588235294%, 17.8431372549%);
   --bs-tertiary-bg-rgb: 42, 44, 46;
-  --bs-primary-text-emphasis: rgb(116.4, 154.2, 122.4);
+  --bs-primary-text-emphasis: rgb(45.6470588235%, 60.4705882353%, 48%);
   --bs-secondary-text-emphasis: #e7e7e7;
-  --bs-success-text-emphasis: rgb(119.4, 199.8, 132);
-  --bs-info-text-emphasis: rgb(156.6, 217.2, 235.2);
-  --bs-warning-text-emphasis: rgb(246, 205.8, 148.8);
-  --bs-danger-text-emphasis: rgb(228.6, 102, 140.4);
+  --bs-success-text-emphasis: rgb(46.8235294118%, 78.3529411765%, 51.7647058824%);
+  --bs-info-text-emphasis: rgb(61.4117647059%, 85.1764705882%, 92.2352941176%);
+  --bs-warning-text-emphasis: rgb(96.4705882353%, 80.7058823529%, 58.3529411765%);
+  --bs-danger-text-emphasis: rgb(89.6470588235%, 40%, 55.0588235294%);
   --bs-light-text-emphasis: #f7f7f7;
   --bs-dark-text-emphasis: #d7d7d7;
-  --bs-primary-bg-subtle: rgb(4.8, 17.4, 6.8);
+  --bs-primary-bg-subtle: rgb(1.8823529412%, 6.8235294118%, 2.6666666667%);
   --bs-secondary-bg-subtle: #2b2b2b;
-  --bs-success-bg-subtle: rgb(5.8, 32.6, 10);
-  --bs-info-bg-subtle: rgb(18.2, 38.4, 44.4);
-  --bs-warning-bg-subtle: rgb(48, 34.6, 15.6);
-  --bs-danger-bg-subtle: rgb(42.2, 0, 12.8);
+  --bs-success-bg-subtle: rgb(2.2745098039%, 12.7843137255%, 3.9215686275%);
+  --bs-info-bg-subtle: rgb(7.137254902%, 15.0588235294%, 17.4117647059%);
+  --bs-warning-bg-subtle: rgb(18.8235294118%, 13.568627451%, 6.1176470588%);
+  --bs-danger-bg-subtle: rgb(16.5490196078%, 0%, 5.0196078431%);
   --bs-light-bg-subtle: #323232;
   --bs-dark-bg-subtle: #191919;
-  --bs-primary-border-subtle: rgb(14.4, 52.2, 20.4);
+  --bs-primary-border-subtle: rgb(5.6470588235%, 20.4705882353%, 8%);
   --bs-secondary-border-subtle: #818181;
-  --bs-success-border-subtle: rgb(17.4, 97.8, 30);
-  --bs-info-border-subtle: rgb(54.6, 115.2, 133.2);
-  --bs-warning-border-subtle: rgb(144, 103.8, 46.8);
-  --bs-danger-border-subtle: rgb(126.6, 0, 38.4);
+  --bs-success-border-subtle: rgb(6.8235294118%, 38.3529411765%, 11.7647058824%);
+  --bs-info-border-subtle: rgb(21.4117647059%, 45.1764705882%, 52.2352941176%);
+  --bs-warning-border-subtle: rgb(56.4705882353%, 40.7058823529%, 18.3529411765%);
+  --bs-danger-border-subtle: rgb(49.6470588235%, 0%, 15.0588235294%);
   --bs-light-border-subtle: #55595c;
   --bs-dark-border-subtle: #323232;
   --bs-heading-color: inherit;
-  --bs-link-color: rgb(116.4, 154.2, 122.4);
-  --bs-link-hover-color: rgb(144.12, 174.36, 148.92);
+  --bs-link-color: rgb(45.6470588235%, 60.4705882353%, 48%);
+  --bs-link-hover-color: rgb(56.5176470588%, 68.3764705882%, 58.4%);
   --bs-link-color-rgb: 116, 154, 122;
   --bs-link-hover-color-rgb: 144, 174, 149;
-  --bs-code-color: rgb(230.4, 132.6, 181.2);
+  --bs-code-color: rgb(90.3529411765%, 52%, 71.0588235294%);
   --bs-highlight-color: #d7d7d7;
-  --bs-highlight-bg: rgb(102, 77.2, 2.8);
+  --bs-highlight-bg: rgb(40%, 30.2745098039%, 1.0980392157%);
   --bs-border-color: #55595c;
   --bs-border-color-translucent: rgba(255, 255, 255, 0.15);
-  --bs-form-valid-color: rgb(119.4, 199.8, 132);
-  --bs-form-valid-border-color: rgb(119.4, 199.8, 132);
-  --bs-form-invalid-color: rgb(228.6, 102, 140.4);
-  --bs-form-invalid-border-color: rgb(228.6, 102, 140.4);
+  --bs-form-valid-color: rgb(46.8235294118%, 78.3529411765%, 51.7647058824%);
+  --bs-form-valid-border-color: rgb(46.8235294118%, 78.3529411765%, 51.7647058824%);
+  --bs-form-invalid-color: rgb(89.6470588235%, 40%, 55.0588235294%);
+  --bs-form-invalid-border-color: rgb(89.6470588235%, 40%, 55.0588235294%);
 }
 
 *,
@@ -1963,13 +1963,13 @@ progress {
 
 .table-primary {
   --bs-table-color: #000;
-  --bs-table-bg: rgb(208.8, 221.4, 210.8);
-  --bs-table-border-color: rgb(167.04, 177.12, 168.64);
-  --bs-table-striped-bg: rgb(198.36, 210.33, 200.26);
+  --bs-table-bg: rgb(81.8823529412%, 86.8235294118%, 82.6666666667%);
+  --bs-table-border-color: rgb(65.5058823529%, 69.4588235294%, 66.1333333333%);
+  --bs-table-striped-bg: rgb(77.7882352941%, 82.4823529412%, 78.5333333333%);
   --bs-table-striped-color: #000;
-  --bs-table-active-bg: rgb(187.92, 199.26, 189.72);
+  --bs-table-active-bg: rgb(73.6941176471%, 78.1411764706%, 74.4%);
   --bs-table-active-color: #000;
-  --bs-table-hover-bg: rgb(193.14, 204.795, 194.99);
+  --bs-table-hover-bg: rgb(75.7411764706%, 80.3117647059%, 76.4666666667%);
   --bs-table-hover-color: #000;
   color: var(--bs-table-color);
   border-color: var(--bs-table-border-color);
@@ -1978,12 +1978,12 @@ progress {
 .table-secondary {
   --bs-table-color: #000;
   --bs-table-bg: #f7f7f7;
-  --bs-table-border-color: rgb(197.6, 197.6, 197.6);
-  --bs-table-striped-bg: rgb(234.65, 234.65, 234.65);
+  --bs-table-border-color: rgb(77.4901960784%, 77.4901960784%, 77.4901960784%);
+  --bs-table-striped-bg: rgb(92.0196078431%, 92.0196078431%, 92.0196078431%);
   --bs-table-striped-color: #000;
-  --bs-table-active-bg: rgb(222.3, 222.3, 222.3);
+  --bs-table-active-bg: rgb(87.1764705882%, 87.1764705882%, 87.1764705882%);
   --bs-table-active-color: #000;
-  --bs-table-hover-bg: rgb(228.475, 228.475, 228.475);
+  --bs-table-hover-bg: rgb(89.5980392157%, 89.5980392157%, 89.5980392157%);
   --bs-table-hover-color: #000;
   color: var(--bs-table-color);
   border-color: var(--bs-table-border-color);
@@ -1991,13 +1991,13 @@ progress {
 
 .table-success {
   --bs-table-color: #000;
-  --bs-table-bg: rgb(209.8, 236.6, 214);
-  --bs-table-border-color: rgb(167.84, 189.28, 171.2);
-  --bs-table-striped-bg: rgb(199.31, 224.77, 203.3);
+  --bs-table-bg: rgb(82.2745098039%, 92.7843137255%, 83.9215686275%);
+  --bs-table-border-color: rgb(65.8196078431%, 74.2274509804%, 67.137254902%);
+  --bs-table-striped-bg: rgb(78.1607843137%, 88.1450980392%, 79.7254901961%);
   --bs-table-striped-color: #000;
-  --bs-table-active-bg: rgb(188.82, 212.94, 192.6);
+  --bs-table-active-bg: rgb(74.0470588235%, 83.5058823529%, 75.5294117647%);
   --bs-table-active-color: #000;
-  --bs-table-hover-bg: rgb(194.065, 218.855, 197.95);
+  --bs-table-hover-bg: rgb(76.1039215686%, 85.8254901961%, 77.6274509804%);
   --bs-table-hover-color: #000;
   color: var(--bs-table-color);
   border-color: var(--bs-table-border-color);
@@ -2005,13 +2005,13 @@ progress {
 
 .table-info {
   --bs-table-color: #000;
-  --bs-table-bg: rgb(222.2, 242.4, 248.4);
-  --bs-table-border-color: rgb(177.76, 193.92, 198.72);
-  --bs-table-striped-bg: rgb(211.09, 230.28, 235.98);
+  --bs-table-bg: rgb(87.137254902%, 95.0588235294%, 97.4117647059%);
+  --bs-table-border-color: rgb(69.7098039216%, 76.0470588235%, 77.9294117647%);
+  --bs-table-striped-bg: rgb(82.7803921569%, 90.3058823529%, 92.5411764706%);
   --bs-table-striped-color: #000;
-  --bs-table-active-bg: rgb(199.98, 218.16, 223.56);
+  --bs-table-active-bg: rgb(78.4235294118%, 85.5529411765%, 87.6705882353%);
   --bs-table-active-color: #000;
-  --bs-table-hover-bg: rgb(205.535, 224.22, 229.77);
+  --bs-table-hover-bg: rgb(80.6019607843%, 87.9294117647%, 90.1058823529%);
   --bs-table-hover-color: #000;
   color: var(--bs-table-color);
   border-color: var(--bs-table-border-color);
@@ -2019,13 +2019,13 @@ progress {
 
 .table-warning {
   --bs-table-color: #000;
-  --bs-table-bg: rgb(252, 238.6, 219.6);
-  --bs-table-border-color: rgb(201.6, 190.88, 175.68);
-  --bs-table-striped-bg: rgb(239.4, 226.67, 208.62);
+  --bs-table-bg: rgb(98.8235294118%, 93.568627451%, 86.1176470588%);
+  --bs-table-border-color: rgb(79.0588235294%, 74.8549019608%, 68.8941176471%);
+  --bs-table-striped-bg: rgb(93.8823529412%, 88.8901960784%, 81.8117647059%);
   --bs-table-striped-color: #000;
-  --bs-table-active-bg: rgb(226.8, 214.74, 197.64);
+  --bs-table-active-bg: rgb(88.9411764706%, 84.2117647059%, 77.5058823529%);
   --bs-table-active-color: #000;
-  --bs-table-hover-bg: rgb(233.1, 220.705, 203.13);
+  --bs-table-hover-bg: rgb(91.4117647059%, 86.5509803922%, 79.6588235294%);
   --bs-table-hover-color: #000;
   color: var(--bs-table-color);
   border-color: var(--bs-table-border-color);
@@ -2033,13 +2033,13 @@ progress {
 
 .table-danger {
   --bs-table-color: #000;
-  --bs-table-bg: rgb(246.2, 204, 216.8);
-  --bs-table-border-color: rgb(196.96, 163.2, 173.44);
-  --bs-table-striped-bg: rgb(233.89, 193.8, 205.96);
+  --bs-table-bg: rgb(96.5490196078%, 80%, 85.0196078431%);
+  --bs-table-border-color: rgb(77.2392156863%, 64%, 68.0156862745%);
+  --bs-table-striped-bg: rgb(91.7215686275%, 76%, 80.768627451%);
   --bs-table-striped-color: #000;
-  --bs-table-active-bg: rgb(221.58, 183.6, 195.12);
+  --bs-table-active-bg: rgb(86.8941176471%, 72%, 76.5176470588%);
   --bs-table-active-color: #000;
-  --bs-table-hover-bg: rgb(227.735, 188.7, 200.54);
+  --bs-table-hover-bg: rgb(89.3078431373%, 74%, 78.6431372549%);
   --bs-table-hover-color: #000;
   color: var(--bs-table-color);
   border-color: var(--bs-table-border-color);
@@ -2048,12 +2048,12 @@ progress {
 .table-light {
   --bs-table-color: #000;
   --bs-table-bg: #f7f7f7;
-  --bs-table-border-color: rgb(197.6, 197.6, 197.6);
-  --bs-table-striped-bg: rgb(234.65, 234.65, 234.65);
+  --bs-table-border-color: rgb(77.4901960784%, 77.4901960784%, 77.4901960784%);
+  --bs-table-striped-bg: rgb(92.0196078431%, 92.0196078431%, 92.0196078431%);
   --bs-table-striped-color: #000;
-  --bs-table-active-bg: rgb(222.3, 222.3, 222.3);
+  --bs-table-active-bg: rgb(87.1764705882%, 87.1764705882%, 87.1764705882%);
   --bs-table-active-color: #000;
-  --bs-table-hover-bg: rgb(228.475, 228.475, 228.475);
+  --bs-table-hover-bg: rgb(89.5980392157%, 89.5980392157%, 89.5980392157%);
   --bs-table-hover-color: #000;
   color: var(--bs-table-color);
   border-color: var(--bs-table-border-color);
@@ -2063,11 +2063,11 @@ progress {
   --bs-table-color: #fff;
   --bs-table-bg: #323232;
   --bs-table-border-color: #5b5b5b;
-  --bs-table-striped-bg: rgb(60.25, 60.25, 60.25);
+  --bs-table-striped-bg: rgb(23.6274509804%, 23.6274509804%, 23.6274509804%);
   --bs-table-striped-color: #fff;
-  --bs-table-active-bg: rgb(70.5, 70.5, 70.5);
+  --bs-table-active-bg: rgb(27.6470588235%, 27.6470588235%, 27.6470588235%);
   --bs-table-active-color: #fff;
-  --bs-table-hover-bg: rgb(65.375, 65.375, 65.375);
+  --bs-table-hover-bg: rgb(25.637254902%, 25.637254902%, 25.637254902%);
   --bs-table-hover-color: #fff;
   color: var(--bs-table-color);
   border-color: var(--bs-table-border-color);
@@ -2169,7 +2169,7 @@ progress {
 .form-control:focus {
   color: var(--bs-body-color);
   background-color: var(--bs-body-bg);
-  border-color: rgb(139.5, 171, 144.5);
+  border-color: rgb(54.7058823529%, 67.0588235294%, 56.6666666667%);
   outline: 0;
   box-shadow: 0 0 0 0.25rem rgba(24, 87, 34, 0.25);
 }
@@ -2316,7 +2316,7 @@ textarea.form-control-lg {
   }
 }
 .form-select:focus {
-  border-color: rgb(139.5, 171, 144.5);
+  border-color: rgb(54.7058823529%, 67.0588235294%, 56.6666666667%);
   outline: 0;
   box-shadow: 0 0 0 0.25rem rgba(24, 87, 34, 0.25);
 }
@@ -2398,7 +2398,7 @@ textarea.form-control-lg {
   filter: brightness(90%);
 }
 .form-check-input:focus {
-  border-color: rgb(139.5, 171, 144.5);
+  border-color: rgb(54.7058823529%, 67.0588235294%, 56.6666666667%);
   outline: 0;
   box-shadow: 0 0 0 0.25rem rgba(24, 87, 34, 0.25);
 }
@@ -2445,7 +2445,7 @@ textarea.form-control-lg {
   }
 }
 .form-switch .form-check-input:focus {
-  --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgb%28139.5, 171, 144.5%29'/%3e%3c/svg%3e");
+  --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgb%2854.7058823529%, 67.0588235294%, 56.6666666667%%29'/%3e%3c/svg%3e");
 }
 .form-switch .form-check-input:checked {
   background-position: right center;
@@ -2519,7 +2519,7 @@ textarea.form-control-lg {
   }
 }
 .form-range::-webkit-slider-thumb:active {
-  background-color: rgb(185.7, 204.6, 188.7);
+  background-color: rgb(72.8235294118%, 80.2352941176%, 74%);
 }
 .form-range::-webkit-slider-runnable-track {
   width: 100%;
@@ -2546,7 +2546,7 @@ textarea.form-control-lg {
   }
 }
 .form-range::-moz-range-thumb:active {
-  background-color: rgb(185.7, 204.6, 188.7);
+  background-color: rgb(72.8235294118%, 80.2352941176%, 74%);
 }
 .form-range::-moz-range-track {
   width: 100%;
@@ -2610,7 +2610,7 @@ textarea.form-control-lg {
 .form-floating > .form-control-plaintext::placeholder {
   color: transparent;
 }
-.form-floating > .form-control:not(:-moz-placeholder), .form-floating > .form-control-plaintext:not(:-moz-placeholder) {
+.form-floating > .form-control:focus, .form-floating > .form-control:not(:-moz-placeholder), .form-floating > .form-control-plaintext:focus, .form-floating > .form-control-plaintext:not(:-moz-placeholder) {
   padding-top: 1.625rem;
   padding-bottom: 0.625rem;
 }
@@ -2630,7 +2630,7 @@ textarea.form-control-lg {
   padding-bottom: 0.625rem;
   padding-left: 0.75rem;
 }
-.form-floating > .form-control:not(:-moz-placeholder) ~ label {
+.form-floating > .form-control:focus ~ label, .form-floating > .form-control:not(:-moz-placeholder) ~ label, .form-floating > .form-control-plaintext ~ label, .form-floating > .form-select ~ label {
   transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
 }
 .form-floating > .form-control:focus ~ label,
@@ -2642,7 +2642,7 @@ textarea.form-control-lg {
 .form-floating > .form-control:-webkit-autofill ~ label {
   transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
 }
-.form-floating > textarea:not(:-moz-placeholder) ~ label::after {
+.form-floating > textarea:focus ~ label::after, .form-floating > textarea:not(:-moz-placeholder) ~ label::after {
   position: absolute;
   inset: 1rem 0.375rem;
   z-index: -1;
@@ -2999,12 +2999,12 @@ textarea.form-control-lg {
   --bs-btn-bg: rgb(24, 87, 34);
   --bs-btn-border-color: rgb(24, 87, 34);
   --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: rgb(20.4, 73.95, 28.9);
-  --bs-btn-hover-border-color: rgb(19.2, 69.6, 27.2);
+  --bs-btn-hover-bg: rgb(8%, 29%, 11.3333333333%);
+  --bs-btn-hover-border-color: rgb(7.5294117647%, 27.2941176471%, 10.6666666667%);
   --bs-btn-focus-shadow-rgb: 59, 112, 67;
   --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: rgb(19.2, 69.6, 27.2);
-  --bs-btn-active-border-color: rgb(18, 65.25, 25.5);
+  --bs-btn-active-bg: rgb(7.5294117647%, 27.2941176471%, 10.6666666667%);
+  --bs-btn-active-border-color: rgb(7.0588235294%, 25.5882352941%, 10%);
   --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
   --bs-btn-disabled-color: #fff;
   --bs-btn-disabled-bg: rgb(24, 87, 34);
@@ -3033,12 +3033,12 @@ textarea.form-control-lg {
   --bs-btn-bg: rgb(29, 163, 50);
   --bs-btn-border-color: rgb(29, 163, 50);
   --bs-btn-hover-color: #000;
-  --bs-btn-hover-bg: rgb(62.9, 176.8, 80.75);
-  --bs-btn-hover-border-color: rgb(51.6, 172.2, 70.5);
+  --bs-btn-hover-bg: rgb(24.6666666667%, 69.3333333333%, 31.6666666667%);
+  --bs-btn-hover-border-color: rgb(20.2352941176%, 67.5294117647%, 27.6470588235%);
   --bs-btn-focus-shadow-rgb: 25, 139, 43;
   --bs-btn-active-color: #000;
-  --bs-btn-active-bg: rgb(74.2, 181.4, 91);
-  --bs-btn-active-border-color: rgb(51.6, 172.2, 70.5);
+  --bs-btn-active-bg: rgb(29.0980392157%, 71.137254902%, 35.6862745098%);
+  --bs-btn-active-border-color: rgb(20.2352941176%, 67.5294117647%, 27.6470588235%);
   --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
   --bs-btn-disabled-color: #000;
   --bs-btn-disabled-bg: rgb(29, 163, 50);
@@ -3050,12 +3050,12 @@ textarea.form-control-lg {
   --bs-btn-bg: #5bc0de;
   --bs-btn-border-color: #5bc0de;
   --bs-btn-hover-color: #000;
-  --bs-btn-hover-bg: rgb(115.6, 201.45, 226.95);
-  --bs-btn-hover-border-color: rgb(107.4, 198.3, 225.3);
+  --bs-btn-hover-bg: rgb(45.3333333333%, 79%, 89%);
+  --bs-btn-hover-border-color: rgb(42.1176470588%, 77.7647058824%, 88.3529411765%);
   --bs-btn-focus-shadow-rgb: 77, 163, 189;
   --bs-btn-active-color: #000;
-  --bs-btn-active-bg: rgb(123.8, 204.6, 228.6);
-  --bs-btn-active-border-color: rgb(107.4, 198.3, 225.3);
+  --bs-btn-active-bg: rgb(48.5490196078%, 80.2352941176%, 89.6470588235%);
+  --bs-btn-active-border-color: rgb(42.1176470588%, 77.7647058824%, 88.3529411765%);
   --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
   --bs-btn-disabled-color: #000;
   --bs-btn-disabled-bg: #5bc0de;
@@ -3067,12 +3067,12 @@ textarea.form-control-lg {
   --bs-btn-bg: #f0ad4e;
   --bs-btn-border-color: #f0ad4e;
   --bs-btn-hover-color: #000;
-  --bs-btn-hover-bg: rgb(242.25, 185.3, 104.55);
-  --bs-btn-hover-border-color: rgb(241.5, 181.2, 95.7);
+  --bs-btn-hover-bg: rgb(95%, 72.6666666667%, 41%);
+  --bs-btn-hover-border-color: rgb(94.7058823529%, 71.0588235294%, 37.5294117647%);
   --bs-btn-focus-shadow-rgb: 204, 147, 66;
   --bs-btn-active-color: #000;
-  --bs-btn-active-bg: rgb(243, 189.4, 113.4);
-  --bs-btn-active-border-color: rgb(241.5, 181.2, 95.7);
+  --bs-btn-active-bg: rgb(95.2941176471%, 74.2745098039%, 44.4705882353%);
+  --bs-btn-active-border-color: rgb(94.7058823529%, 71.0588235294%, 37.5294117647%);
   --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
   --bs-btn-disabled-color: #000;
   --bs-btn-disabled-bg: #f0ad4e;
@@ -3084,12 +3084,12 @@ textarea.form-control-lg {
   --bs-btn-bg: rgb(211, 0, 64);
   --bs-btn-border-color: rgb(211, 0, 64);
   --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: rgb(179.35, 0, 54.4);
-  --bs-btn-hover-border-color: rgb(168.8, 0, 51.2);
+  --bs-btn-hover-bg: rgb(70.3333333333%, 0%, 21.3333333333%);
+  --bs-btn-hover-border-color: rgb(66.1960784314%, 0%, 20.0784313725%);
   --bs-btn-focus-shadow-rgb: 218, 38, 93;
   --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: rgb(168.8, 0, 51.2);
-  --bs-btn-active-border-color: rgb(158.25, 0, 48);
+  --bs-btn-active-bg: rgb(66.1960784314%, 0%, 20.0784313725%);
+  --bs-btn-active-border-color: rgb(62.0588235294%, 0%, 18.8235294118%);
   --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
   --bs-btn-disabled-color: #fff;
   --bs-btn-disabled-bg: rgb(211, 0, 64);
@@ -3101,12 +3101,12 @@ textarea.form-control-lg {
   --bs-btn-bg: #f7f7f7;
   --bs-btn-border-color: #f7f7f7;
   --bs-btn-hover-color: #000;
-  --bs-btn-hover-bg: rgb(209.95, 209.95, 209.95);
-  --bs-btn-hover-border-color: rgb(197.6, 197.6, 197.6);
+  --bs-btn-hover-bg: rgb(82.3333333333%, 82.3333333333%, 82.3333333333%);
+  --bs-btn-hover-border-color: rgb(77.4901960784%, 77.4901960784%, 77.4901960784%);
   --bs-btn-focus-shadow-rgb: 210, 210, 210;
   --bs-btn-active-color: #000;
-  --bs-btn-active-bg: rgb(197.6, 197.6, 197.6);
-  --bs-btn-active-border-color: rgb(185.25, 185.25, 185.25);
+  --bs-btn-active-bg: rgb(77.4901960784%, 77.4901960784%, 77.4901960784%);
+  --bs-btn-active-border-color: rgb(72.6470588235%, 72.6470588235%, 72.6470588235%);
   --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
   --bs-btn-disabled-color: #000;
   --bs-btn-disabled-bg: #f7f7f7;
@@ -3118,12 +3118,12 @@ textarea.form-control-lg {
   --bs-btn-bg: #323232;
   --bs-btn-border-color: #323232;
   --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: rgb(80.75, 80.75, 80.75);
-  --bs-btn-hover-border-color: rgb(70.5, 70.5, 70.5);
+  --bs-btn-hover-bg: rgb(31.6666666667%, 31.6666666667%, 31.6666666667%);
+  --bs-btn-hover-border-color: rgb(27.6470588235%, 27.6470588235%, 27.6470588235%);
   --bs-btn-focus-shadow-rgb: 81, 81, 81;
   --bs-btn-active-color: #fff;
   --bs-btn-active-bg: #5b5b5b;
-  --bs-btn-active-border-color: rgb(70.5, 70.5, 70.5);
+  --bs-btn-active-border-color: rgb(27.6470588235%, 27.6470588235%, 27.6470588235%);
   --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
   --bs-btn-disabled-color: #fff;
   --bs-btn-disabled-bg: #323232;
@@ -4437,7 +4437,7 @@ textarea.form-control-lg {
   --bs-accordion-btn-icon-width: 1.25rem;
   --bs-accordion-btn-icon-transform: rotate(-180deg);
   --bs-accordion-btn-icon-transition: transform 0.2s ease-in-out;
-  --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='rgb%289.6, 34.8, 13.6%29' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+  --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='rgb%283.7647058824%, 13.6470588235%, 5.3333333333%%29' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
   --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(24, 87, 34, 0.25);
   --bs-accordion-body-padding-x: 1.25rem;
   --bs-accordion-body-padding-y: 1rem;
@@ -4525,8 +4525,8 @@ textarea.form-control-lg {
   border-bottom: 0;
 }
 [data-bs-theme=dark] .accordion-button::after {
-  --bs-accordion-btn-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='rgb%28116.4, 154.2, 122.4%29'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708'/%3e%3c/svg%3e");
-  --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='rgb%28116.4, 154.2, 122.4%29'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708'/%3e%3c/svg%3e");
+  --bs-accordion-btn-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='rgb%2845.6470588235%, 60.4705882353%, 48%%29'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708'/%3e%3c/svg%3e");
+  --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='rgb%2845.6470588235%, 60.4705882353%, 48%%29'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708'/%3e%3c/svg%3e");
 }
 
 .breadcrumb {
@@ -11773,9 +11773,6 @@ button tobago-popover {
   display: none;
 }
 
-tobago-badge {
-  background-color: var(--bs-secondary);
-}
 tobago-badge.badge.btn {
   --bs-btn-border-width: 0;
 }
@@ -11787,6 +11784,9 @@ tobago-badge > i + span {
 }
 tobago-badge.btn {
   cursor: initial;
+}
+tobago-badge {
+  background-color: var(--bs-secondary);
 }
 
 /* bar -------------------------------------------------------------- */
@@ -11928,9 +11928,6 @@ tobago-date input::-ms-clear {
   display: none;
 }
 
-tobago-dropdown {
-  display: inline-block;
-}
 tobago-dropdown > .tobago-dropdown-menu {
   /* Use .tobago-dropdown-menu instead of .dropdown-menu to prevent Bootstrap from creating a dropdown instance.
      This leads to javascript error if arrow up/down is pressed. */
@@ -11949,6 +11946,9 @@ tobago-dropdown > .tobago-dropdown-menu .form-check.form-switch {
 }
 tobago-dropdown > .tobago-dropdown-menu label[for] {
   width: 100%;
+}
+tobago-dropdown {
+  display: inline-block;
 }
 tobago-dropdown.tobago-dropdown-submenu {
   cursor: pointer;
@@ -12036,12 +12036,12 @@ tobago-flex-layout > tobago-flex-layout {
   margin-bottom: 0;
 }
 
-tobago-flow-layout {
-  display: block;
-}
 tobago-flow-layout.tobago-text-justify {
   /* added here, because Bootstrap has removed .text-justify */
   text-align: justify !important;
+}
+tobago-flow-layout {
+  display: block;
 }
 
 /* focus --------------------------------------------------------------- */
@@ -12086,9 +12086,6 @@ tobago-header.sticky-top {
   margin-right: -0.75rem;
 }
 
-.tobago-help-container {
-  width: 100%;
-}
 .tobago-help-container .help-feedback {
   display: none;
   width: 100%;
@@ -12159,9 +12156,8 @@ tobago-header.sticky-top {
 .tobago-help-container .form-check-inline .form-check-input ~ .help-feedback {
   margin-left: 0.5em;
 }
-.tobago-help-container.tobago-button-left, .tobago-help-container.tobago-button-right {
-  display: flex;
-  align-items: flex-start;
+.tobago-help-container {
+  width: 100%;
 }
 .tobago-help-container.tobago-button-left.tobago-button-left > tobago-popover, .tobago-help-container.tobago-button-right.tobago-button-left > tobago-popover {
   margin-right: 0.75rem;
@@ -12171,6 +12167,10 @@ tobago-header.sticky-top {
 }
 .tobago-help-container.tobago-button-left tobago-popover > a, .tobago-help-container.tobago-button-right tobago-popover > a {
   --bs-btn-padding-x: .4rem;
+}
+.tobago-help-container.tobago-button-left, .tobago-help-container.tobago-button-right {
+  display: flex;
+  align-items: flex-start;
 }
 .tobago-help-container.tobago-tooltip {
   position: relative;
@@ -12295,9 +12295,6 @@ tobago-links .nav .nav-item .nav-link {
 }
 
 /* link ----------------------------------------------------------- */
-.tobago-link {
-  white-space: nowrap;
-}
 .tobago-link > img + span {
   margin-left: 0.4em;
 }
@@ -12306,6 +12303,9 @@ tobago-links .nav .nav-item .nav-link {
 }
 .tobago-link.tobago-hideToggleIcon:after {
   content: none;
+}
+.tobago-link {
+  white-space: nowrap;
 }
 .tobago-link span {
   white-space: normal;
@@ -12328,16 +12328,16 @@ h1 button.tobago-link, .h1 button.tobago-link, h2 button.tobago-link, .h2 button
   font-weight: inherit;
 }
 
-button.tobago-link.btn {
-  padding: 0;
-  border: 0;
-  vertical-align: baseline;
-}
 button.tobago-link.btn:disabled {
   pointer-events: auto;
 }
 button.tobago-link.btn:disabled:hover {
   cursor: not-allowed;
+}
+button.tobago-link.btn {
+  padding: 0;
+  border: 0;
+  vertical-align: baseline;
 }
 button.tobago-link.btn:focus {
   box-shadow: none;
@@ -12357,9 +12357,6 @@ button.nav-link { /* bootstrap don't know button.nav-link*/
   padding: 0.55em var(--bs-nav-link-padding-x) 0.45em;
 }
 
-.tobago-messages-container {
-  width: 100%;
-}
 .tobago-messages-container .error-feedback {
   display: none;
   width: 100%;
@@ -12570,9 +12567,8 @@ button.nav-link { /* bootstrap don't know button.nav-link*/
 .tobago-messages-container .form-check-inline .form-check-input ~ .info-feedback {
   margin-left: 0.5em;
 }
-.tobago-messages-container.tobago-button-left, .tobago-messages-container.tobago-button-right {
-  display: flex;
-  align-items: flex-start;
+.tobago-messages-container {
+  width: 100%;
 }
 .tobago-messages-container.tobago-button-left.tobago-button-left > tobago-popover, .tobago-messages-container.tobago-button-right.tobago-button-left > tobago-popover {
   margin-right: 0.75rem;
@@ -12582,6 +12578,10 @@ button.nav-link { /* bootstrap don't know button.nav-link*/
 }
 .tobago-messages-container.tobago-button-left tobago-popover > a, .tobago-messages-container.tobago-button-right tobago-popover > a {
   --bs-btn-padding-x: .4rem;
+}
+.tobago-messages-container.tobago-button-left, .tobago-messages-container.tobago-button-right {
+  display: flex;
+  align-items: flex-start;
 }
 .tobago-messages-container.tobago-tooltip {
   position: relative;
@@ -12677,14 +12677,6 @@ tobago-page {
   padding-top: var(--tobago-page-padding-top);
   padding-bottom: 1rem;
 }
-tobago-page .tobago-page-menuStore {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 0;
-  z-index: var(--tobago-dropdown-menu-z-index);
-}
 tobago-page .tobago-page-menuStore > .tobago-dropdown-menu {
   /* Use .tobago-dropdown-menu instead of .dropdown-menu to prevent Bootstrap from creating a dropdown instance.
      This leads to javascript error if arrow up/down is pressed. */
@@ -12755,6 +12747,14 @@ tobago-page .tobago-page-menuStore > .tobago-dropdown-menu {
   overflow: auto;
   overscroll-behavior: none;
   margin: var(--tobago-dropdown-menu-offset);
+  z-index: var(--tobago-dropdown-menu-z-index);
+}
+tobago-page .tobago-page-menuStore {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
   z-index: var(--tobago-dropdown-menu-z-index);
 }
 tobago-page .tobago-page-popoverStore .popover .popover-body {
@@ -12972,7 +12972,7 @@ tobago-stars {
   top: 0;
   overflow: hidden;
   white-space: nowrap;
-  color: rgb(255, 205.3076923077, 93.5);
+  color: rgb(100%, 80.5128205128%, 36.6666666667%);
   opacity: 0.8;
 }
 .tobago-stars .tobago-stars-container .tobago-stars-preselected:before {
@@ -13030,7 +13030,7 @@ tobago-select-one-list.tobago-label-container .dropdown, tobago-select-one-list.
 tobago-select-one-list.tobago-focus .dropdown .tobago-select-field {
   color: var(--bs-body-color);
   background-color: var(--bs-body-bg);
-  border-color: rgb(139.5, 171, 144.5);
+  border-color: rgb(54.7058823529%, 67.0588235294%, 56.6666666667%);
   outline: 0;
   box-shadow: 0 0 0 0.25rem rgba(24, 87, 34, 0.25);
 }
@@ -13046,7 +13046,7 @@ tobago-select-one-list.tobago-focus .dropdown .tobago-select-field.border-info {
 tobago-select-one-list.tobago-focus .list-group {
   --bs-list-group-color: var(--bs-body-color);
   --bs-list-group-bg: var(--bs-body-bg);
-  --bs-list-group-border-color: rgb(139.5, 171, 144.5);
+  --bs-list-group-border-color: rgb(54.7058823529%, 67.0588235294%, 56.6666666667%);
   box-shadow: 0 0 0 0.25rem rgba(24, 87, 34, 0.25);
 }
 tobago-select-one-list.tobago-focus .list-group.border-danger {
@@ -13209,7 +13209,7 @@ tobago-select-many-list.tobago-label-container .dropdown, tobago-select-many-lis
 tobago-select-many-list.tobago-focus .dropdown .tobago-select-field {
   color: var(--bs-body-color);
   background-color: var(--bs-body-bg);
-  border-color: rgb(139.5, 171, 144.5);
+  border-color: rgb(54.7058823529%, 67.0588235294%, 56.6666666667%);
   outline: 0;
   box-shadow: 0 0 0 0.25rem rgba(24, 87, 34, 0.25);
 }
@@ -13225,7 +13225,7 @@ tobago-select-many-list.tobago-focus .dropdown .tobago-select-field.border-info 
 tobago-select-many-list.tobago-focus .list-group {
   --bs-list-group-color: var(--bs-body-color);
   --bs-list-group-bg: var(--bs-body-bg);
-  --bs-list-group-border-color: rgb(139.5, 171, 144.5);
+  --bs-list-group-border-color: rgb(54.7058823529%, 67.0588235294%, 56.6666666667%);
   box-shadow: 0 0 0 0.25rem rgba(24, 87, 34, 0.25);
 }
 tobago-select-many-list.tobago-focus .list-group.border-danger {
@@ -13830,10 +13830,12 @@ tobago-tree tobago-tree-node[data-tobago-level="20"] {
 }
 tobago-tree tobago-tree-node {
   /* Links in a tree shouldn't be underlined to look more like a menu point. */
-  display: block;
 }
 tobago-tree tobago-tree-node > .tobago-link {
   text-decoration: none;
+}
+tobago-tree tobago-tree-node {
+  display: block;
 }
 tobago-tree tobago-tree-node tobago-tree-select.form-check-inline {
   margin-left: 0.375rem;
@@ -14395,7 +14397,6 @@ h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
 }
 
 p, .control-label {
-  -webkit-hyphens: auto;
   hyphens: auto;
 }
 
