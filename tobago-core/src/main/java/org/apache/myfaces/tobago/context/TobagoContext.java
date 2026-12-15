@@ -97,7 +97,7 @@ public class TobagoContext implements Serializable {
       final String themeName = (String) ((HttpSession) session).getAttribute(Theme.THEME_KEY);
       theme = getTobagoConfig().getThemeIfExists(themeName);
       if (LOG.isDebugEnabled()) {
-        LOG.debug("from session theme='{}'", theme.getName());
+        LOG.debug("from session theme='{}'", theme != null ? theme.getName() : null);
       }
     }
 
@@ -107,7 +107,7 @@ public class TobagoContext implements Serializable {
         final String themeName = CookieUtils.getThemeNameFromCookie((HttpServletRequest) request);
         theme = getTobagoConfig().getTheme(themeName);
         if (LOG.isDebugEnabled()) {
-          LOG.debug("from cookie theme='{}'", theme.getName());
+          LOG.debug("from cookie theme='{}'", theme != null ? theme.getName() : null);
         }
       }
     }
