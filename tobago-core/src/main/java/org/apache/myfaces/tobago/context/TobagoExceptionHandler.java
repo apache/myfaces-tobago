@@ -199,8 +199,8 @@ public class TobagoExceptionHandler extends ExceptionHandlerWrapper {
     if (viewId == null) {
       return false;
     }
-    if (viewId.contains("#") || viewId.contains("$")) {
-      LOG.debug("The viewId must not contain '#' or '$': '{}'", viewId);
+    if (viewId.contains("#{") || viewId.contains("${")) {
+      LOG.debug("The viewId must not contain '#{' or '${': '{}'", viewId);
       return false;
     }
     try {
