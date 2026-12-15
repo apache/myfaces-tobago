@@ -31,15 +31,6 @@
   <xs:annotation>
     <xs:documentation>
       <![CDATA[
-
-      ************************************************************************************
-      ************************************************************************************
-      WARNING
-      THIS IS A PRE-RELEASE VERSION OF THIS FILE, PLEASE CHECK IF THERE IS AN UPDATE ON
-      http://myfaces.apache.org/tobago/tobago-config-5.1.xsd
-      ************************************************************************************
-      ************************************************************************************
-
       This is the XML schema for the Tobago configuration files version 5.1.
 
       Use the following definition:
