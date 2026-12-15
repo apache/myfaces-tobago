@@ -116,10 +116,13 @@ public class TobagoExceptionHandler extends ExceptionHandlerWrapper {
             // hold a query string with "faces-redirect" and parameters, which the NavigationHandler handles.
             // Use it only when it names an existing view.
             final String expiredViewId = viewExpiredException.getViewId();
-            nav.handleNavigation(facesContext, null,
-                isExistingAndValidView(facesContext, expiredViewId) ? expiredViewId : "/tobago/error.xhtml");
+            if (isExistingAndValidView(facesContext, expiredViewId)) {
+              nav.handleNavigation(facesContext, null, expiredViewId);
+              LOG.debug("Handling ViewExpiredException on viewId: {}", expiredViewId);
+            } else {
+              nav.handleNavigation(facesContext, null, "/tobago/error.xhtml");
+            }
             facesContext.renderResponse();
-            LOG.debug("Handling ViewExpiredException on viewId: {}", expiredViewId);
           } finally {
             iterator.remove();
           }
