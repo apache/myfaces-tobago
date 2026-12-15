@@ -21,8 +21,11 @@
         xmlns:tc="http://myfaces.apache.org/tobago/component">
 
   <tc:page>
-    <tc:messages/>
+    <tc:section label="Error">
+      <tc:messages/>
+
+      <tc:button label="Return to Home" link="#{request.contextPath}/"/>
+    </tc:section>
   </tc:page>
 
 </f:view>
-
