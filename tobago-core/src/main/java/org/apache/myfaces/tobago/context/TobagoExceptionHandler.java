@@ -112,9 +112,17 @@ public class TobagoExceptionHandler extends ExceptionHandlerWrapper {
                 new FacesMessage(FacesMessage.SEVERITY_WARN,
                     "The view has been expired!",
                     "Please check the given data or try to start from the beginning."));
-            nav.handleNavigation(facesContext, null, viewExpiredException.getViewId());
+            // The view id comes from the request URL. Never use it as an outcome as it is: an outcome can
+            // hold a query string with "faces-redirect" and parameters, which the NavigationHandler handles.
+            // Use it only when it names an existing view.
+            final String expiredViewId = viewExpiredException.getViewId();
+            if (isExistingAndValidView(facesContext, expiredViewId)) {
+              nav.handleNavigation(facesContext, null, expiredViewId);
+              LOG.debug("Handling ViewExpiredException on viewId: {}", expiredViewId);
+            } else {
+              nav.handleNavigation(facesContext, null, "/tobago/error.xhtml");
+            }
             facesContext.renderResponse();
-            LOG.debug("Handling ViewExpiredException on viewId: {}", viewExpiredException.getViewId());
           } finally {
             iterator.remove();
           }
@@ -131,8 +139,8 @@ public class TobagoExceptionHandler extends ExceptionHandlerWrapper {
               LOG.warn("Handling 404 exception.");
             } else {
               message = new FacesMessage(FacesMessage.SEVERITY_ERROR,
-                  "An unknown error has occurred!" + " xxx",
-                  "An unknown error has occurred!" + " xxx");
+                  "An unknown error has occurred!",
+                  "An unknown error has occurred!");
               facesContext.getExternalContext().setResponseStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
               LOG.warn("Handling 500 exception.", cause);
             }
@@ -187,6 +195,24 @@ public class TobagoExceptionHandler extends ExceptionHandlerWrapper {
     while (exceptionQueuedEvents.hasNext()) {
       exceptionQueuedEvents.next();
       exceptionQueuedEvents.remove();
+    }
+  }
+
+  private boolean isExistingAndValidView(final FacesContext facesContext, final String viewId) {
+    if (viewId == null) {
+      return false;
+    }
+    if (viewId.contains("#{") || viewId.contains("${")) {
+      LOG.debug("The viewId must not contain '#{' or '${': '{}'", viewId);
+      return false;
+    }
+    try {
+      final ViewDeclarationLanguage vdl =
+          facesContext.getApplication().getViewHandler().getViewDeclarationLanguage(facesContext, viewId);
+      return vdl != null && vdl.viewExists(facesContext, viewId);
+    } catch (final RuntimeException e) {
+      LOG.debug("Not a valid viewId: '{}'", viewId, e);
+      return false;
     }
   }
 
