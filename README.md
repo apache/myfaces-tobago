@@ -167,6 +167,9 @@ Start servers as described in [Docker compose](#Docker-compose).
 
 ```shell
 cd tobago-example/tobago-example-demo
+# only one time
+npx playwright install
+# run the tests
 npm run test
 ```
 
