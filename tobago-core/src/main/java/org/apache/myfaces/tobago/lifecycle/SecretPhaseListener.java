@@ -28,7 +28,6 @@ import jakarta.faces.context.FacesContext;
 import jakarta.faces.event.PhaseEvent;
 import jakarta.faces.event.PhaseId;
 import jakarta.faces.event.PhaseListener;
-
 import java.lang.invoke.MethodHandles;
 import java.util.Map;
 
@@ -60,7 +59,7 @@ public class SecretPhaseListener implements PhaseListener {
     final Map<String, String> requestParameterMap = facesContext.getExternalContext().getRequestParameterMap();
     final String secretFromRequest = requestParameterMap.get(Secret.KEY);
     final Secret secret = Secret.getInstance(facesContext);
-    return secret.check(secretFromRequest);
+    return secret != null && secret.check(secretFromRequest);
   }
 
   @Override
