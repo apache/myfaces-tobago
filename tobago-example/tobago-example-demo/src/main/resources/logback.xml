@@ -39,7 +39,6 @@
 
   <!-- Note: Enabled for showing session secret fails, might be useful to find nasty things. -->
   <logger name="org.apache.myfaces.tobago.lifecycle.SecretPhaseListener" level="debug"/>
-  <logger name="org.apache.myfaces.tobago" level="debug"/>
 
   <root level="info">
     <appender-ref ref="console" />
