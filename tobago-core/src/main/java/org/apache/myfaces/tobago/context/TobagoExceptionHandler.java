@@ -112,10 +112,9 @@ public class TobagoExceptionHandler extends ExceptionHandlerWrapper {
                 new FacesMessage(FacesMessage.SEVERITY_WARN,
                     "The view has been expired!",
                     "Please check the given data or try to start from the beginning."));
-            //  nav.handleNavigation(facesContext, null, viewExpiredException.getViewId());
             // The view id comes from the request URL. Never use it as an outcome as it is: an outcome can
-            // hold a query string with "faces-redirect" and parameters, which the NavigationHandler handles
-            // (MyFaces evaluates "#{...}" in these parameters). Use it only when it names an existing view.
+            // hold a query string with "faces-redirect" and parameters, which the NavigationHandler handles.
+            // Use it only when it names an existing view.
             final String expiredViewId = viewExpiredException.getViewId();
             nav.handleNavigation(facesContext, null,
                 isExistingAndValidView(facesContext, expiredViewId) ? expiredViewId : "/tobago/error.xhtml");
@@ -197,7 +196,11 @@ public class TobagoExceptionHandler extends ExceptionHandlerWrapper {
   }
 
   private boolean isExistingAndValidView(final FacesContext facesContext, final String viewId) {
-    if (viewId == null || viewId.contains("?") || viewId.contains("#")) {
+    if (viewId == null) {
+      return false;
+    }
+    if (viewId.contains("#") || viewId.contains("$")) {
+      LOG.debug("The viewId must not contain '#' or '$': '{}'", viewId);
       return false;
     }
     try {
