@@ -18,13 +18,13 @@
  */
 
 /**
- * <b>Tobago Framework Component Tag Library 5.15.3 -
+ * <b>Tobago Framework Component Tag Library 5.15.4-SNAPSHOT -
  * (C) Copyright 2005-2025 The Apache Software Foundation</b>
  */
 @org.apache.myfaces.tobago.apt.annotation.Taglib(
     shortName = "tc",
     uri = "http://myfaces.apache.org/tobago/component",
     name = "tobago",
-    displayName = "Tobago Components 5.15.3")
+    displayName = "Tobago Components 5.15.4-SNAPSHOT")
 
 package org.apache.myfaces.tobago.internal.taglib.component;
