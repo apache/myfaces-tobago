@@ -45,7 +45,7 @@ Checklist of tasks to perform for each release. For general information about Ap
   > Regards,
   > &lt;name>
 * Ensure that there is no dependency with a SNAPSHOT version (e.g. for checkstyle-rules).
-* Perform basic checks on an unmodified checkout for all modules. Use JDK 17 or higher for all builds.
+* Perform basic checks on an unmodified checkout for all modules. Use JDK 21 or higher for all builds.
   ```
   mvn clean install && mvn checkstyle:check apache-rat:check dependency-check:check
   ```
