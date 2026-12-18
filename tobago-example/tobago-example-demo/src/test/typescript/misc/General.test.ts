@@ -23,6 +23,9 @@ import * as path from "node:path";
 
 const webappDir = path.join(__dirname, "../../../main/webapp");
 const contentDir = path.join(webappDir, "content");
+const ignoredUrls = [
+  "http://localhost:8081/demo/"
+];
 
 function getUrls(webappDir: string, contentDir: string): string[] {
   const urls: string[] = [];
@@ -87,6 +90,31 @@ for (const url of getUrls(webappDir, contentDir)) {
       });
 
       expect(headerExists).toBe(footerExists);
+    });
+
+    test("Links must return status 200", async ({page, browserName}) => {
+      test.setTimeout(120000);
+
+      const urls = await page.locator("[id='page:mainForm'] a[href]").evaluateAll(anchors => anchors
+          .map(anchor => (anchor as HTMLAnchorElement).href)
+          .filter(href => href.startsWith("http")));
+
+      const errors: string[] = [];
+      for (const url of new Set(urls)) {
+        if (ignoredUrls.some(ignoredLink => url.startsWith(ignoredLink))) {
+          continue;
+        }
+        try {
+          const response = await page.request.get(url, {timeout: 15000, headers: {Accept: "text/html"}});
+          if (response.status() !== 200) {
+            errors.push(`${url}: status ${response.status()}`);
+          }
+        } catch (e) {
+          errors.push(`${url}: ${(e as Error).message.split("\n")[0]}`);
+        }
+      }
+
+      expect(errors, `Broken links on ${url}:\n${errors.join("\n")}`).toHaveLength(0);
     });
   });
 }
