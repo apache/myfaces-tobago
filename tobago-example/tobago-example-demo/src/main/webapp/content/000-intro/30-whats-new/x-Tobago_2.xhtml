@@ -29,7 +29,8 @@
     and most of them are exclusive in this version.</p>
   <p>Please take also a look at the
     <tc:link label="Migration from Tobago 1.5 to 2.0"
-             link="/content/000-intro/50-migration/x-1.5_to_2.0.xhtml#page:mainForm:m15to2"/>
+             link="#{request.contextPath}/content/000-intro/50-migration/Migration.xhtml"
+             fragment="page:mainForm:m15to2"/>
     guide.</p>
   <tc:section label="Enhancements">
     <b>Date- and Time-Picker</b>
@@ -143,7 +144,7 @@
         <code class="language-markup">&lt;tc:dataAttribute></code> with <code>name="html-editor"</code></li>
       <li><code class="language-markup">&lt;tc:out></code>, when <code>escape="false"</code></li>
       <li>Default implementation:
-        <tc:link label="JSoup" link="https://jsoup.org/cookbook/cleaning-html/whitelist-sanitizer"/> whitelist
+        <tc:link label="JSoup" link="https://jsoup.org/cookbook/cleaning-html/safelist-sanitizer"/> safelist
         scanning
       </li>
       <li>Configurable via <code>tobago-config.xml</code></li>
