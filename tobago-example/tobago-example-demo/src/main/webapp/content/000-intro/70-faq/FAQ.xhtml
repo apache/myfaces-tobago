@@ -25,13 +25,13 @@
   <tc:section id="howto" label="Where can I find documentation or HowTos for using Tobago?">
     <p>
       The use of Tobago is explained in the
-      <a href="http://tobago-vm.apache.org/">Demo</a>.
+      <a href="https://tobago-demo.apache.org/">Demo</a>.
     </p>
   </tc:section>
 
   <tc:section id="support" label="Where can I find support?">
     <p>
-      You may subscribe to the user <a href="http://myfaces.apache.org/tobago/mail-lists.html">mailing list</a>,
+      You may subscribe to the user <a href="https://myfaces.apache.org/#/community?id=mailing-lists">mailing list</a>,
       and post questions there.
     </p>
   </tc:section>
@@ -39,7 +39,7 @@
   <tc:section id="hello-world" label="Where can I find a 'Hello World' example and a list of required jars?">
     <p>
       Please look at
-      <a href="https://github.com/apache/myfaces-tobago/tobago-example/tobago-example-blank/">
+      <a href="https://github.com/apache/myfaces-tobago/tree/main/tobago-example/tobago-example-blank">
         tobago-example-blank</a> or download the myfaces-tobago-example from the
       <a href="https://repository.apache.org/content/repositories/snapshots/org/apache/myfaces/tobago/">nightly builds directory</a>.
     </p>
@@ -48,7 +48,7 @@
   <tc:section id="tobago-RI" label="Does Tobago run with the Sun reference implementation (RI)?">
     <p>Tobago runs with Sun RI and with MyFaces.
       Please take a look at the
-      <tc:link icon="bi-box-arrow-up-right" link="http://tobago-vm.apache.org/compatibility.html" label="Compatibility"/>
+      <tc:link icon="bi-box-arrow-up-right" link="https://myfaces.apache.org/#/tobago-versions" label="Compatibility"/>
       List.</p>
   </tc:section>
 
@@ -96,35 +96,16 @@
     </p>
   </tc:section>
 
-  <tc:section id="tobago-fileupload" label="How do I configure file upload in Tobago?">
-    <p>Till Tobago 2.0 and lower, you have two options.</p>
-    <p>Add a TobagoMultipartFormdataFilter to your web.xml.
-      <a href="http://myfaces.apache.org/tobago/apidocs/org/apache/myfaces/tobago/webapp/TobagoMultipartFormdataFilter.html">JavaDoc Description</a>
-    </p>
-    <p>Add the tobago-fileupload.jar to your project.
-      The tobago-fileupload.jar contains a FacesContextFactory that wraps the
-      multipart-formdata request inside the FacesContext.
-      <a href="http://myfaces.apache.org/tobago/apidocs/org/apache/myfaces/tobago/fileupload/FileUploadFacesContextFactoryImpl.html">JavaDoc Description</a>
-    </p>
-    <p>Starting with Tobago 3.0 the Servlet API 3.0 will be used. Some more information about the
-      usage you will find in <a href="https://issues.apache.org/jira/browse/TOBAGO-1539">Jira</a>
-      and in the
-      <a href="http://tobago-vm.apache.org/demo-3-release/faces/content/20-component/100-upload/upload.xhtml">Tobago Demo 3.0</a>.
-      There is also a
-      <a href="http://tobago-vm.apache.org/migration-guide.html">migration guide</a> available.
-    </p>
-  </tc:section>
-
   <tc:section id="tobago-form" label="Do I need a form tag in a normal Tobago page?">
     <p>The page tag already acts like a form tag. You only need a explicit form tag for partial validation of your data.
       Please look at the forms example in the
-      <a href="http://tobago-vm.apache.org/demo-3-release/faces/content/160-form/form.xhtml">Tobago demo</a>
+      <tc:link label="Form" outcome="/content/285-concepts/160-form/Form.xhtml"/> demo.
     </p>
   </tc:section>
 
   <tc:section id="tobago-browser" label="Which web browsers are currently supported by Tobago?">
     <p>Please take a look at the
-      <tc:link icon="bi-box-arrow-up-right" link="http://tobago-vm.apache.org/compatibility.html" label="Compatibility"/>
+      <tc:link icon="bi-box-arrow-up-right" link="https://myfaces.apache.org/#/tobago-versions" label="Compatibility"/>
       List.</p>
   </tc:section>
 
@@ -132,42 +113,9 @@
     <p>
       You have to define a new name for the theme in the META-INF/tobago-config.xml.
       Choose a fallback theme in the tobago-config.xml.
-      Put the modified resources under the resource-path + theme-name.
-      An example for this is the charlotteville theme. (TODO more details resource handling)
-    </p>
-    <p>
-      Example layout of a theme jar:
-    </p>
-    <demo-highlight language="markup">/META-INF/tobago-config.xml (resource-path/html/theme-name)
-/org/apache/myfaces/tobago/renderkit/html/xxxxx/standard/style/tobago.css (standard styles)
-/org/apache/myfaces/tobago/renderkit/html/xxxxx/standard/style/tobago-menu.css (menu styles)
-/org/apache/myfaces/tobago/renderkit/html/xxxxx/standard/style/tobago-sheet.css (sheet styles)
-/org/apache/myfaces/tobago/renderkit/html/xxxxx/msie/style/tobago.css (different styles for msie)</demo-highlight>
-
-    Property and resource loading and renderer loading is done in the following order
-    <demo-highlight language="markup">resource-path/content-type/theme/client/[tag(for renderer)|property|style|script|image]_locale.(class|property|property.xml|css|js|gif|png...]</demo-highlight>
-
-    for example OutRenderer<br/>
-
-    org.apache.myfaces.tobago.renderkit.html.scarborough.standard.tag.OutRenderer<br/>
-
-    OutRenderer is getRendererType() + "Renderer"<br/>
-
-    The locale handling is handled like the Properties Class.<br/>
-
-    You have not define everything because the ResourceManager is asking the fallback theme for missing resources<br/>
-
-    The fallback theme of charlotteville is speyside.<br/>
-    The fallback theme of speyside is scarborough.<br/>
-    The fallback theme of scarborough is standard<br/>
-
-    The resource manager looks in the case of the charlotteville theme in<br/>
-    charlotteville -> speyside -> scarborough -> standard
-    <p>
-      Please look at
-      <a href="https://github.com/apache/myfaces-tobago/tobago-theme/tobago-theme-example/src/main/resources">
-        tobago-example-theme
-      </a>
+      For more information have a look at
+      <tc:link label="Custom theming" link="#{request.contextPath}/content/290-appearance/200-theme/Theme.xhtml"
+               fragment="page:mainForm:custom-theming"/>.
     </p>
   </tc:section>
 
@@ -185,7 +133,7 @@
 
   <tc:section id="tobago-container" label="In which containers was Tobago tested?">
     <p>Please take a look at the
-      <tc:link icon="bi-box-arrow-up-right" link="http://tobago-vm.apache.org/compatibility.html" label="Compatibility"/>
+      <tc:link icon="bi-box-arrow-up-right" link="https://myfaces.apache.org/#/tobago-versions" label="Compatibility"/>
       List.
       Feel free to post your own experiences.</p>
   </tc:section>
@@ -199,31 +147,6 @@
       can do this with a Tobago LayoutManager.
       If you want your header and sidebar rendered without writing duplicate
       code, you may use JSP 2.0 tag files, Facelets or Tiles/Sitemesh.
-    </p>
-  </tc:section>
-
-  <tc:section id="maven-mirror" label="How to configure a maven mirror?">
-    <p>
-      If you want to set up a different mirror for some reason, you can use
-      your ~/.m2/settings.xml and add the following lines:
-    </p>
-    <demo-highlight language="markup">&lt;mirrors>
-  &lt;mirror>
-    &lt;id>mirror ID&lt;/id>
-    &lt;name>Give it a name&lt;/name>
-    &lt;url>The URL of the mirror&lt;/url>
-    &lt;mirrorOf>The server ID of the repository being mirrored. This must not match the mirror ID&lt;/mirrorOf>
-  &lt;/mirror>
-&lt;/mirrors></demo-highlight>
-    <p>See:
-      <a href="http://maven.apache.org/guides/mini/guide-mirror-settings.html">
-        Guide to mirror settings
-      </a>
-    </p>
-    <p>Mirrors:
-      <a href="http://docs.codehaus.org/display/MAVENUSER/Mirrors+Repositories">
-        List of mirrors
-      </a>
     </p>
   </tc:section>
 

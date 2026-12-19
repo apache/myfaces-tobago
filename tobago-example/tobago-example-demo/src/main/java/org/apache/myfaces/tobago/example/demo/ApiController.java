@@ -76,7 +76,7 @@ public class ApiController implements Serializable {
   }
 
   public String getFacesTld() {
-    return "https://jakarta.ee/specifications/faces/3.0/vdldoc";
+    return "https://jakarta.ee/specifications/faces/4.0/vdldoc";
   }
 
   public boolean isOnlyCurrent() {
