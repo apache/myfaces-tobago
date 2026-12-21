@@ -39,7 +39,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.66.1",
     "@stylistic/eslint-plugin": "^6.1.0",
     "@types/node": "^26.6.11",
     "@types/prismjs": "^1.26.6",
