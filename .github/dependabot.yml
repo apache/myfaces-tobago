@@ -96,6 +96,12 @@ updates:
       - dependency-name: "jakarta.xml.bind:jakarta.xml.bind-api"
         versions:
           - ">= 5.0.0"
+      - dependency-name: "io.quarkus:quarkus-bom" #Quarkus 4 is based on JEE12
+        versions:
+          - ">= 4.0.0"
+      - dependency-name: "io.quarkus:quarkus-maven-plugin" #Quarkus 4 is based on JEE12
+        versions:
+          - ">= 4.0.0"
       # tomcat-jasper-el is used in myfaces-quarkus 4.0.x which is for Tomcat 10
       - dependency-name: "org.apache.tomcat:tomcat-jasper-el"
         versions:
