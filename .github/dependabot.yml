@@ -307,6 +307,11 @@ updates:
     # Check the npm registry for updates every day (weekdays)
     schedule:
       interval: "monthly"
+    ignore:
+      # Sass 2 removed red(), green(), blue(), lighten(), ... and "/" division, still used by Bootstrap 5
+      - dependency-name: "sass"
+        versions:
+          - ">= 2.0.0"
   - package-ecosystem: "npm"
     directory: "/tobago-example/tobago-example-demo"
     commit-message:
@@ -315,3 +320,8 @@ updates:
       include: "scope"
     schedule:
       interval: "monthly"
+    ignore:
+      # Sass 2 removed red(), green(), blue(), lighten(), ... and "/" division, still used by Bootstrap 5
+      - dependency-name: "sass"
+        versions:
+          - ">= 2.0.0"
